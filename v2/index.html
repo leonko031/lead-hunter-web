@@ -2,13 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Lead Hunter · your AI reads local business websites, you pitch the broken ones</title>
+<title>Lead Hunter · which local businesses need what you sell</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="description" content="Type a trade and a city. Lead Hunter reads each local business's website and hands you a spreadsheet of the ones with something broken: what's wrong, what to sell, what to charge, with a checked email.">
-<meta property="og:title" content="Your AI reads every local business website in town. You pitch the broken ones.">
+<meta name="description" content="Type a trade and a city. Lead Hunter opens every local business's website and gives you a spreadsheet of the ones with something broken: the fault, what to sell, the price, and a checked email.">
+<meta property="og:title" content="Google Maps shows you every local business. Lead Hunter shows you which ones need you.">
 <meta property="og:description" content="Type a trade and a city. Every row carries the fault on their site, the job that fixes it, a price band and a checked email.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://getleadhunter.io/v2/">
@@ -16,200 +16,242 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--paper:#f4eddc;--paper2:#ece3cd;--card:#fbf7ec;--ink:#15130f;--ink2:#4a453b;--ink3:#7b7466;--line:rgba(21,19,15,.14);--lime:#c9f24b;--limed:#b6ff3d;--red:#c8442a;--green:#2f6b45;--navy:#27384f;--ochre:#c8932d}
+:root{--bg:#f6f4ec;--bg2:#ecE9dd;--card:#fffdf6;--ink:#14130f;--ink2:#4b483f;--ink3:#807b6e;--line:rgba(20,19,15,.13);--hot:#ff4a1c;--lime:#c9f24b;--blue:#dfe9ee;--park:#dcebc6}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{background:var(--paper);color:var(--ink);font-family:Inter,system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;padding-bottom:76px}
-a{color:inherit}
-.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
-.narrow{max-width:760px}
-.serif{font-family:"Instrument Serif",Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.01em}
+body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;padding-bottom:74px;overflow-x:hidden}
+a{color:inherit}img{max-width:100%;height:auto;display:block}
+.wrap{max-width:1160px;margin:0 auto;padding:0 22px}.narrow{max-width:780px}
 .mono{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace}
-.kick{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink3);font-weight:500}
-h1,h2,h3{font-weight:400}
-h1{font-family:"Instrument Serif",Georgia,serif;font-size:clamp(40px,7.2vw,84px);line-height:.98;letter-spacing:-.02em}
-h2{font-family:"Instrument Serif",Georgia,serif;font-size:clamp(32px,4.8vw,56px);line-height:1.04;letter-spacing:-.015em;margin-top:12px}
-h1 em,h2 em{font-style:italic}
-.mark{background:linear-gradient(transparent 58%,var(--lime) 58%,var(--lime) 92%,transparent 92%);padding:0 .08em}
-p.lead{font-size:clamp(17px,1.7vw,20px);color:var(--ink2);max-width:640px}
-section{padding:clamp(64px,9vw,120px) 0;border-top:1px solid var(--line)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--ink);color:var(--lime);text-decoration:none;font-weight:700;font-size:17px;padding:17px 30px;border-radius:999px;box-shadow:0 10px 0 -4px rgba(21,19,15,.18);transition:transform .15s,box-shadow .15s}
-.btn:hover{transform:translateY(-2px);box-shadow:0 14px 0 -5px rgba(21,19,15,.2)}
-.btn .arr{display:inline-block;transition:transform .15s}.btn:hover .arr{transform:translateX(3px)}
-.btn.big{font-size:19px;padding:20px 38px}
-.link{font-weight:600;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px}
-.micro{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--ink3);letter-spacing:.02em}
-/* top */
-.top{display:flex;align-items:center;gap:12px;padding:18px 22px;max-width:1120px;margin:0 auto}
+.kick{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);font-weight:500;display:flex;align-items:center;gap:10px}
+.kick:before{content:"";width:9px;height:9px;border-radius:50% 50% 50% 0;background:var(--hot);transform:rotate(-45deg)}
+h1,h2,h3{font-family:"Bricolage Grotesque",Inter,system-ui,sans-serif;font-weight:800;letter-spacing:-.035em;line-height:1}
+h1{font-size:clamp(36px,4.9vw,62px);line-height:1.02}
+h2{font-size:clamp(31px,4.6vw,56px);margin-top:14px;max-width:900px}
+.hot{color:var(--hot)}
+.hl{background:var(--lime);padding:0 .12em;border-radius:.12em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.lead{font-size:clamp(17px,1.6vw,20px);color:var(--ink2);max-width:660px;margin-top:20px}
+section{padding:clamp(64px,8.5vw,116px) 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--ink);color:var(--lime);text-decoration:none;font-weight:700;font-size:17px;padding:17px 28px;border-radius:14px;border:2px solid var(--ink);box-shadow:5px 5px 0 var(--hot);transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--hot)}
+.btn .arr{transition:transform .15s}.btn:hover .arr{transform:translateX(3px)}
+.btn.big{font-size:19px;padding:20px 34px}
+.btn.lime{background:var(--lime);color:var(--ink);box-shadow:5px 5px 0 rgba(255,255,255,.25)}
+.link{font-weight:600;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px;text-decoration-color:var(--hot)}
+.micro{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--ink3)}
+.top{display:flex;align-items:center;gap:12px;padding:18px 22px;max-width:1160px;margin:0 auto}
 .logo{display:flex;align-items:center;gap:10px;font-family:"JetBrains Mono",monospace;font-weight:700;font-size:13px;letter-spacing:.18em}
-.logo i{width:26px;height:26px;border-radius:7px;background:var(--ink);display:grid;place-items:center}
+.logo i{width:28px;height:28px;border-radius:8px;background:var(--ink);display:grid;place-items:center}
 .top .micro{margin-left:auto}
 /* hero */
-.hero{border-top:0;padding-top:clamp(20px,4vw,48px);position:relative;overflow:hidden}
-.hero .grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(28px,5vw,64px);align-items:start}
-.pill{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 14px;font-family:"JetBrains Mono",monospace;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink2);margin-bottom:22px}
-.pill b{width:7px;height:7px;border-radius:50%;background:var(--red)}
-.hero p.lead{margin-top:22px}
-.for{margin-top:14px;font-size:15px;color:var(--ink2)}
-.cta{margin-top:28px;display:flex;flex-wrap:wrap;align-items:center;gap:18px}
-.checks{list-style:none;margin-top:30px;display:grid;gap:14px;max-width:620px}
-.checks li{display:grid;grid-template-columns:24px 1fr;gap:12px;font-size:15.5px;color:var(--ink2);line-height:1.5}
-.checks li b{color:var(--ink)}
-.tick{width:22px;height:22px;border-radius:50%;background:var(--ink);display:grid;place-items:center;margin-top:1px}
-.tick svg{width:11px;height:11px}
-.hero .micro{margin-top:26px;display:block}
-/* stack */
-.stackbox{background:var(--navy);border-radius:18px;padding:26px 22px 22px;position:relative;box-shadow:0 30px 60px -30px rgba(21,19,15,.5);background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);background-size:14px 14px}
-.plate{background:var(--card);border:1.5px solid var(--ink);border-radius:6px;padding:10px 14px;font-family:"JetBrains Mono",monospace;font-size:12.5px;font-weight:700;line-height:1.35;width:max-content;max-width:100%;transform:rotate(-2deg);margin:0 0 18px 8px;box-shadow:3px 4px 0 rgba(0,0,0,.25)}
-.spine{display:flex;align-items:center;gap:12px;border:1.5px solid var(--ink);border-radius:4px;padding:9px 12px;margin-top:-1.5px;box-shadow:inset 0 -4px 0 rgba(0,0,0,.12)}
-.spine .n{font-family:"JetBrains Mono",monospace;font-size:10.5px;font-weight:700;letter-spacing:.08em;opacity:.75;min-width:64px}
-.spine .t{font-family:"Instrument Serif",Georgia,serif;font-size:19px;line-height:1.1}
-.spine.a{background:#efe6cf;color:var(--ink);margin-left:6px;margin-right:14px}
-.spine.b{background:var(--red);color:#fff6ea;margin-left:0;margin-right:4px}
-.spine.c{background:var(--ochre);color:var(--ink);margin-left:12px;margin-right:0}
-.spine.d{background:var(--green);color:#f1f6ea;margin-left:2px;margin-right:10px}
-.spine.e{background:var(--ink);color:var(--lime);margin-left:8px;margin-right:2px}
-.spine.f{background:#d9cfb4;color:var(--ink);margin-left:0;margin-right:12px}
-.stats{margin-top:14px;font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);line-height:1.8}
-/* not a list */
-.manifesto{text-align:center}
-.manifesto h2{max-width:820px;margin:0 auto}
-.manifesto p{max-width:640px;margin:22px auto 0;color:var(--ink2);font-size:clamp(17px,1.7vw,20px)}
-/* brief */
-.two{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(28px,5vw,60px);align-items:start;margin-top:44px}
-.brief{background:var(--card);border:1.5px solid var(--ink);border-radius:14px;box-shadow:8px 10px 0 rgba(21,19,15,.12);overflow:hidden}
-.brief .bar{display:flex;justify-content:space-between;gap:10px;border-bottom:1.5px solid var(--ink);padding:10px 16px;font-family:"JetBrains Mono",monospace;font-size:11.5px;letter-spacing:.06em;color:var(--ink2)}
-.brief .in{padding:20px 20px 22px}
-.brief h3{font-family:"Instrument Serif",serif;font-size:28px;line-height:1.1;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
-.score{font-family:"JetBrains Mono",monospace;font-size:13px;font-weight:700;background:var(--ink);color:var(--lime);border-radius:6px;padding:3px 9px}
-.brief .meta{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--ink3);margin-top:8px}
-.brief h4{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);margin:20px 0 8px;font-weight:700}
-.brief ul{list-style:none;display:grid;gap:8px;font-size:15px;line-height:1.5}
-.brief ul li{padding-left:16px;position:relative}
-.brief ul li:before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--ink)}
-.no{color:var(--red);font-weight:700}.yes{color:var(--green);font-weight:700}.warn{background:#ffe9a8;border-radius:4px;padding:0 5px;font-weight:600}
-.sell{margin-top:8px;background:var(--lime);border:1.5px solid var(--ink);border-radius:10px;padding:12px 14px;font-size:16px}
-.sell b{font-weight:700}
-.aside p{color:var(--ink2);margin-top:16px}
-.aside p:first-of-type{margin-top:0;font-family:"Instrument Serif",serif;font-size:clamp(26px,3vw,34px);line-height:1.15;color:var(--ink)}
-.note{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--ink3);margin-top:20px}
-/* personas */
-.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
-.card h3{font-family:"Instrument Serif",serif;font-size:25px;line-height:1.1}
-.card p{font-size:15px;color:var(--ink2);margin-top:10px}
-.card .tag{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--ink3);margin-top:14px;display:block;letter-spacing:.04em}
+.hero{padding-top:clamp(16px,3vw,36px)}
+.hero .grid{display:grid;grid-template-columns:1.08fr .92fr;gap:clamp(26px,4vw,56px);align-items:center}
+.pill{display:inline-flex;align-items:center;gap:9px;background:var(--ink);color:var(--bg);border-radius:8px;padding:7px 12px;font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:20px}
+.pill b{width:7px;height:7px;border-radius:50%;background:var(--lime)}
+.cta{margin-top:28px;display:flex;flex-wrap:wrap;align-items:center;gap:20px}
+.under{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--ink2)}
+.under span{display:inline-flex;align-items:center;gap:7px}.under svg{width:13px;height:13px;color:var(--hot)}
+/* map widget */
+.mapw{background:var(--card);border:2px solid var(--ink);border-radius:20px;box-shadow:9px 9px 0 var(--ink);overflow:hidden}
+.search{display:flex;align-items:center;gap:10px;padding:13px 16px;border-bottom:2px solid var(--ink);font-family:"JetBrains Mono",monospace;font-size:15px;background:#fff}
+.search .gt{color:var(--hot);font-weight:700}.search .cur{width:9px;height:18px;background:var(--ink);animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.search .st{margin-left:auto;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);white-space:nowrap}
+.map{position:relative;aspect-ratio:10/7;background:#eef0e6;overflow:hidden}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.pin{position:absolute;width:22px;height:22px;margin:-22px 0 0 -11px;border-radius:50% 50% 50% 0;transform:rotate(-45deg) scale(0);background:#a9a698;border:2px solid var(--ink);transition:transform .35s cubic-bezier(.3,1.6,.5,1),background .3s,opacity .4s;z-index:2}
+.pin:after{content:"";position:absolute;inset:5px;border-radius:50%;background:var(--card)}
+.pin.in{transform:rotate(-45deg) scale(1)}
+.pin.hit{background:var(--hot);transform:rotate(-45deg) scale(1.25);z-index:4}
+.pin.skip{opacity:.38;transform:rotate(-45deg) scale(.8)}
+.pin.drop{opacity:.16;transform:rotate(-45deg) scale(.7)}
+.tag{position:absolute;transform:translate(-50%,-100%) translateY(-34px);background:var(--ink);color:#fff;font-family:"JetBrains Mono",monospace;font-size:10.5px;padding:4px 7px;border-radius:6px;white-space:nowrap;opacity:0;transition:opacity .3s;z-index:5;pointer-events:none}
+.tag.on{opacity:1}.tag.l{transform:translate(-18%,-100%) translateY(-34px)}.tag.r{transform:translate(-82%,-100%) translateY(-34px)}.tag.x{background:#fff;color:var(--ink3);border:1px solid var(--line);text-decoration:line-through;z-index:3}
+.scan{position:absolute;left:0;right:0;height:26%;top:-30%;background:linear-gradient(transparent,rgba(201,242,75,.55));border-bottom:2px solid var(--ink);opacity:0;z-index:3}
+.scan.go{opacity:1;animation:sc 1.7s linear forwards}@keyframes sc{to{top:104%}}
+.rowcard{border-top:2px solid var(--ink);padding:14px 16px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;background:var(--card);min-height:92px}
+.rowcard div{font-size:14.5px;font-weight:600;line-height:1.3}
+.rowcard small{display:block;font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);font-weight:500;margin-bottom:4px}
+.rowcard .f{color:var(--hot)}
+.cap{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--ink3);margin-top:16px;text-align:center}
+/* strip */
+.strip{padding:0;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);background:var(--ink);color:var(--bg)}
+.strip .wrap{display:grid;grid-template-columns:repeat(4,1fr);padding-left:22px;padding-right:22px}
+.strip div{padding:18px 16px;border-left:1px solid rgba(255,255,255,.16);font-size:14.5px;line-height:1.35}
+.strip div:first-child{border-left:0;padding-left:0}
+.strip b{display:block;font-family:"Bricolage Grotesque",sans-serif;font-size:21px;letter-spacing:-.02em;color:var(--lime)}
+/* street */
+.toggle{display:inline-flex;border:2px solid var(--ink);border-radius:12px;overflow:hidden;margin-top:30px;background:var(--card)}
+.toggle button{font:600 15px Inter,sans-serif;padding:11px 18px;border:0;background:transparent;cursor:pointer;color:var(--ink)}
+.toggle button.on{background:var(--ink);color:var(--lime)}
+.street{position:relative;margin-top:22px;border:2px solid var(--ink);border-radius:20px;overflow:hidden;background:var(--card);box-shadow:9px 9px 0 var(--ink)}
+.street img{width:100%;transition:filter .45s}
+.street.maps img{filter:grayscale(1) contrast(.9) brightness(1.06)}
+.stag{position:absolute;top:6%;transform:translateX(-50%);background:var(--ink);color:#fff;font-family:"JetBrains Mono",monospace;font-size:clamp(10.5px,1.05vw,13px);line-height:1.35;padding:6px 9px;border-radius:8px;text-align:left;transition:opacity .35s,transform .35s;white-space:nowrap}
+.stag b{color:var(--lime);display:block}
+.stag.skip{background:#fff;color:var(--ink3);border:1.5px solid var(--line)}.stag.skip b{color:var(--ink3)}
+.street.maps .stag{opacity:0;transform:translateX(-50%) translateY(8px)}
+.spin{position:absolute;top:12%;width:clamp(14px,2vw,24px);aspect-ratio:1;border-radius:50% 50% 50% 0;transform:translateX(-50%) rotate(-45deg);background:#a9a698;border:2px solid var(--ink);opacity:0;transition:opacity .35s}
+.street.maps .spin{opacity:1}
+.sin{position:relative}.swipe{display:none}
+.scap{padding:14px 18px;border-top:2px solid var(--ink);font-size:15.5px;font-weight:600;min-height:54px}
 /* problem */
-.old{background:var(--ink);color:#e9e2d0;border-radius:14px;padding:20px;font-family:"JetBrains Mono",monospace;font-size:13px}
-.old .h{color:#9b9484;font-size:11px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:12px}
-.old .r{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px dashed rgba(255,255,255,.16)}
-.old .r span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.old .x{color:#ff8a73}.old .q{color:#ffd66b}
-.old small{display:block;margin-top:12px;color:#7d7768;font-size:11px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(26px,5vw,64px);align-items:center;margin-top:44px}
+.pic{border:2px solid var(--ink);border-radius:20px;overflow:hidden;box-shadow:9px 9px 0 var(--hot);background:var(--card)}
+.pains{list-style:none;display:grid;gap:20px}
+.pains li{display:grid;grid-template-columns:44px 1fr;gap:14px}
+.pains i{font-style:normal;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:30px;line-height:1;color:var(--hot)}
+.pains b{display:block;font-size:19px;line-height:1.25}.pains span{color:var(--ink2);font-size:16px}
+.quote{margin-top:26px;border-left:4px solid var(--hot);padding:4px 0 4px 16px;font-size:17px}
+.quote small{display:block;font-family:"JetBrains Mono",monospace;font-size:11.5px;color:var(--ink3);margin-top:4px}
+/* anatomy */
+.dark{background:var(--ink);color:#efece0}
+.dark .kick{color:#a8a394}.dark h2{color:#fffdf6}.dark .lead{color:#c9c4b4}
+.sheet{margin-top:44px;background:#fffdf6;color:var(--ink);border-radius:16px;overflow:hidden;border:2px solid #fffdf6}
+.sheet .bar{background:#e9e6d8;padding:9px 14px;font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--ink2);display:flex;gap:8px;align-items:center}
+.sheet .bar i{width:10px;height:10px;border-radius:50%;background:#bdb9a9}
+.cells{display:grid;grid-template-columns:.9fr 1fr 1.25fr 1.1fr .9fr .5fr}
+.cell{padding:16px 14px;border-left:1px solid var(--line);position:relative}
+.cell:first-child{border-left:0}
+.cell small{display:block;font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);margin-bottom:6px}
+.cell div{font-weight:600;font-size:15px;line-height:1.35}
+.cell .n{position:absolute;top:-13px;left:12px;width:26px;height:26px;border-radius:50%;background:var(--hot);color:#fff;font:700 13px "JetBrains Mono",monospace;display:grid;place-items:center;border:2px solid #fffdf6}
+.cell.c3{background:#fff0ea}.cell.c4,.cell.c5{background:#f3fbd9}
+.notes{display:grid;grid-template-columns:repeat(3,1fr);gap:22px 30px;margin-top:34px}
+.notes div{font-size:15.5px;color:#c9c4b4}
+.notes b{color:#fffdf6;display:flex;gap:10px;align-items:center;font-size:17px;margin-bottom:4px}
+.notes b i{font-style:normal;width:24px;height:24px;border-radius:50%;background:var(--hot);color:#fff;font:700 12px "JetBrains Mono",monospace;display:grid;place-items:center;flex:none}
+/* row to email */
+.flow{display:grid;grid-template-columns:1fr 54px 1fr;gap:0;align-items:stretch;margin-top:44px}
+.paper{background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:22px;font-size:15.5px}
+.paper h4{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);margin-bottom:12px;font-weight:700}
+.paper ul{list-style:none;display:grid;gap:9px}.paper li{padding-left:18px;position:relative}.paper li:before{content:"";position:absolute;left:0;top:.6em;width:7px;height:7px;background:var(--hot);border-radius:50%}
+.paper .sell{margin-top:14px;background:var(--lime);border:2px solid var(--ink);border-radius:10px;padding:10px 12px;font-weight:600}
+.warn{background:#ffe69a;border-radius:4px;padding:0 5px;font-weight:600}
+.arrow{display:grid;place-items:center;font-size:30px;font-weight:800;color:var(--hot)}
+.mail{box-shadow:9px 9px 0 var(--lime)}
+.mail .sub{font-weight:700;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:12px}
+.mail p+p{margin-top:10px}.mail mark{background:#ffd9cc;padding:0 3px;border-radius:3px}
+/* faults */
+.faults{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
+.fault{background:var(--card);border:2px solid var(--ink);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.shot{height:170px;background:var(--bg2);border-bottom:2px solid var(--ink);display:grid;place-items:center;position:relative;overflow:hidden}
+.fault .b{padding:18px}
+.fault h3{font-size:23px;letter-spacing:-.02em;line-height:1.1}
+.fault p{font-size:15px;color:var(--ink2);margin-top:8px}
+.fault .s{margin-top:12px;font-family:"JetBrains Mono",monospace;font-size:12px;display:inline-block;background:var(--lime);border:1.5px solid var(--ink);border-radius:7px;padding:4px 8px}
+.br{width:78%;background:#fff;border:2px solid var(--ink);border-radius:9px;overflow:hidden;font-family:"JetBrains Mono",monospace;font-size:10.5px}
+.br .u{background:#e9e6d8;padding:5px 8px;border-bottom:2px solid var(--ink);display:flex;gap:6px;align-items:center;white-space:nowrap;overflow:hidden}
+.br .pg{padding:10px;display:grid;gap:6px;min-height:78px}
+.ln{height:7px;background:#d8d4c4;border-radius:3px}.ln.s{width:55%}.ln.h{background:var(--ink);width:70%;height:9px}
+.ph{width:84px;height:150px;background:#fff;border:2px solid var(--ink);border-radius:13px;position:relative;overflow:hidden;margin-top:26px}
+.ph .desk{position:absolute;left:6px;top:14px;width:210px;display:grid;gap:5px;transform:rotate(0)}
+.ph .desk .ln{height:6px}.ph:after{content:"";position:absolute;top:4px;left:50%;width:22px;height:4px;margin-left:-11px;border-radius:3px;background:var(--ink)}
+.ph .cut{position:absolute;right:0;top:0;bottom:0;width:10px;background:repeating-linear-gradient(45deg,var(--hot) 0 4px,transparent 4px 8px)}
+.err{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:44px;color:var(--hot);line-height:1}
+/* discard */
+.fun{margin-top:44px;display:grid;gap:10px;max-width:880px}
+.fun .st{border:2px solid var(--ink);border-radius:14px;padding:16px 18px;background:var(--card);display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.fun .st b{font-family:"Bricolage Grotesque",sans-serif;font-size:21px;letter-spacing:-.02em;margin-right:auto}
+.fun .st.w2{margin:0 4%}.fun .st.w3{margin:0 9%}.fun .st.w4{margin:0 15%;background:var(--lime)}
+.outc{font-family:"JetBrains Mono",monospace;font-size:12px;border:1.5px solid var(--line);border-radius:7px;padding:4px 9px;color:var(--ink3);text-decoration:line-through;text-decoration-color:var(--hot);background:#fff}
+.fun .dn{text-align:center;font-weight:800;color:var(--hot);line-height:1}
+/* tabs */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:34px}
+.tabs button{font:600 16px Inter,sans-serif;padding:12px 18px;border:2px solid var(--ink);border-radius:999px;background:transparent;cursor:pointer;color:var(--ink)}
+.tabs button.on{background:var(--ink);color:var(--lime)}
+.panel{display:none;margin-top:18px;background:var(--card);border:2px solid var(--ink);border-radius:18px;padding:26px;grid-template-columns:1.2fr .8fr;gap:28px;align-items:center}
+.panel.on{display:grid}
+.panel h3{font-size:clamp(24px,3vw,34px);letter-spacing:-.025em;line-height:1.08}
+.panel p{color:var(--ink2);margin-top:12px}
+.flags{display:flex;flex-wrap:wrap;gap:8px}
+.flag{font-family:"JetBrains Mono",monospace;font-size:12.5px;border:1.5px solid var(--ink);border-radius:8px;padding:6px 10px;background:#fff0ea}
+.flag.q{background:#fff;border-color:var(--line);color:var(--ink3)}
+/* run */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
+.step{border-top:4px solid var(--ink);padding-top:16px}
+.step i{font-style:normal;font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--hot);font-weight:700;letter-spacing:.1em}
+.step h3{font-size:25px;letter-spacing:-.02em;margin-top:6px;line-height:1.1}.step p{color:var(--ink2);font-size:15.5px;margin-top:8px}
+.term{margin-top:30px;background:var(--ink);border-radius:16px;padding:18px 20px 22px;color:#e9e6d8;font-family:"JetBrains Mono",monospace;font-size:13.5px;line-height:1.95;overflow-x:auto;box-shadow:9px 9px 0 var(--lime)}
+.term .d{color:#958f7e}.term .l{color:var(--lime);font-weight:700}
+.runs{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14.5px;color:var(--ink2)}
+.chip{font-family:"JetBrains Mono",monospace;font-size:12.5px;border:1.5px solid var(--ink);border-radius:8px;padding:5px 10px;background:var(--card);color:var(--ink)}
 /* founder */
-.founder{background:var(--paper2)}
-.founder blockquote{font-family:"Instrument Serif",serif;font-size:clamp(22px,2.6vw,30px);line-height:1.3;margin-top:26px;max-width:780px}
-.founder blockquote p+p{margin-top:16px}
-.sig{margin-top:22px;font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--ink2)}
-/* tools */
-.tools{margin-top:44px;border-top:1.5px solid var(--ink)}
-.tool{display:grid;grid-template-columns:86px 1fr;gap:18px;padding:30px 0;border-bottom:1px solid var(--line)}
-.tool .num{font-family:"Instrument Serif",serif;font-size:58px;line-height:.9;color:var(--ink)}
-.tool .file{font-family:"JetBrains Mono",monospace;font-size:11.5px;letter-spacing:.06em;color:var(--ink3);text-transform:uppercase}
-.tool h3{font-family:"Instrument Serif",serif;font-size:clamp(25px,3vw,34px);line-height:1.1;margin-top:4px}
-.tool p{color:var(--ink2);margin-top:10px;max-width:720px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.chip{font-family:"JetBrains Mono",monospace;font-size:12px;border:1px solid var(--line);background:var(--card);border-radius:7px;padding:5px 10px}
-.chip.out{text-decoration:line-through;text-decoration-color:var(--red);color:var(--ink3)}
-.chip.hot{background:var(--lime);border-color:var(--ink)}
-/* terminal */
-.term{background:#15130f;border-radius:14px;padding:18px 20px 22px;color:#e9e2d0;font-family:"JetBrains Mono",monospace;font-size:13.5px;line-height:1.9;box-shadow:8px 10px 0 rgba(21,19,15,.12);overflow-x:auto}
-.term .dots{display:flex;gap:6px;margin-bottom:12px}.term .dots i{width:10px;height:10px;border-radius:50%;background:#5b564b}
-.term .l{color:var(--limed);font-weight:700}.term .d{color:#8f8878}
-.steps{display:grid;gap:22px;counter-reset:s}
-.steps li{list-style:none;display:grid;grid-template-columns:40px 1fr;gap:14px}
-.steps li:before{counter-increment:s;content:counter(s);width:34px;height:34px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;font-family:"JetBrains Mono",monospace;font-weight:700;font-size:14px}
-.steps b{display:block;font-size:18px}.steps span{color:var(--ink2);font-size:15.5px}
-/* for / not */
-.cols{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:40px}
-.col{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
-.col h3{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
-.col ul{list-style:none;margin-top:14px;display:grid;gap:12px;font-size:15.5px;color:var(--ink2)}
-.col li{display:grid;grid-template-columns:22px 1fr;gap:10px}
-.col li i{font-style:normal;font-weight:700}
-.col.y li i{color:var(--green)}.col.n li i{color:var(--red)}
-.limits{margin-top:18px;background:transparent;border:1.5px dashed var(--ink)}
-.limits li b{color:var(--ink)}
-/* math */
-.math{margin-top:40px;border-top:1.5px solid var(--ink)}
-.math .row{display:grid;grid-template-columns:1fr auto;gap:18px;padding:18px 0;border-bottom:1px solid var(--line);align-items:baseline}
-.math .row b{font-size:18px;font-weight:600}.math .row span{display:block;color:var(--ink2);font-size:14.5px}
-.math .row em{font-family:"JetBrains Mono",monospace;font-style:normal;font-size:14px;text-align:right;white-space:nowrap}
-.math .row.me{background:var(--lime);border:1.5px solid var(--ink);border-radius:12px;padding:18px;margin-top:14px}
-.math .row.me em{font-size:22px;font-weight:700}
-.src{font-family:"JetBrains Mono",monospace;font-size:11.5px;color:var(--ink3);margin-top:14px}
+.founder{background:var(--bg2)}
+.founder .box{display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:start;max-width:900px}
+.av{width:74px;height:74px;border-radius:50%;background:var(--ink);color:var(--lime);display:grid;place-items:center;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:28px}
+.founder p{font-size:clamp(18px,2vw,22px);line-height:1.5;margin-top:14px}.founder h2{margin-top:0}
+.sig{font-family:"JetBrains Mono",monospace;font-size:13px!important;color:var(--ink2)}
 /* offer */
-.offer{background:var(--ink);color:#efe8d6;border-top:0}
-.offer .kick{color:#9b9484}
-.offer h2{color:#fbf7ec}
-.offer .box{margin-top:36px;display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(24px,4vw,48px);align-items:start}
-.price{display:flex;align-items:baseline;gap:16px;font-family:"Instrument Serif",serif}
-.price b{font-size:clamp(84px,12vw,140px);line-height:.85;font-weight:400;color:var(--lime)}
-.price s{font-size:38px;color:#8f8878}
-.ladder{font-family:"JetBrains Mono",monospace;font-size:12.5px;color:#b9b19d;margin-top:14px;letter-spacing:.03em}
-.offer .checks li{color:#cfc7b3}.offer .checks li b{color:#fbf7ec}
-.offer .tick{background:var(--lime)}
-.offer .btn{background:var(--lime);color:var(--ink);box-shadow:none;margin-top:28px;width:100%}
-.inside{background:#1e1b16;border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:22px}
-.inside h3{font-family:"JetBrains Mono",monospace;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#9b9484;font-weight:700}
-.inside ol{list-style:none;margin-top:8px;counter-reset:t}
-.inside li{counter-increment:t;display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px dashed rgba(255,255,255,.14);font-size:15px}
-.inside li:before{content:counter(t,decimal-leading-zero);font-family:"JetBrains Mono",monospace;font-size:11px;color:#8f8878;margin-right:10px}
-.inside li span:first-of-type{flex:1;color:#fbf7ec}.inside li span:last-child{color:#9b9484;font-size:13px;text-align:right}
-.guar{margin-top:22px;border:1.5px solid var(--lime);border-radius:14px;padding:22px;display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center}
-.seal{width:84px;height:84px;border-radius:50%;border:2px dashed var(--lime);display:grid;place-items:center;text-align:center;font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.1em;color:var(--lime);line-height:1.3}
-.seal b{display:block;font-family:"Instrument Serif",serif;font-size:32px;letter-spacing:0;line-height:.9}
-.guar h3{font-family:"Instrument Serif",serif;font-size:28px;color:#fbf7ec;line-height:1.1}
-.guar p{color:#cfc7b3;font-size:15px;margin-top:6px}
-/* mid cta */
-.mid{text-align:center}
-.mid h2{max-width:860px;margin:0 auto 30px}
+.offer .grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:clamp(26px,4vw,56px);align-items:start;margin-top:40px}
+.receipt{background:#fffdf6;color:var(--ink);padding:26px 24px 30px;font-family:"JetBrains Mono",monospace;font-size:13.5px;position:relative;transform:rotate(-1.2deg);box-shadow:0 30px 50px -20px rgba(0,0,0,.6)}
+.receipt:after{content:"";position:absolute;left:0;right:0;bottom:-10px;height:10px;background:linear-gradient(-45deg,transparent 7px,#fffdf6 0) 0 0/14px 10px,linear-gradient(45deg,transparent 7px,#fffdf6 0) 0 0/14px 10px}
+.receipt h3{font-family:"JetBrains Mono",monospace;font-size:14px;letter-spacing:.18em;text-align:center;font-weight:700}
+.receipt .sm{text-align:center;color:var(--ink3);font-size:11.5px;margin-top:4px}
+.receipt ol{list-style:none;margin-top:16px;border-top:1.5px dashed var(--ink)}
+.receipt li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line)}
+.receipt li span:last-child{color:var(--ink3);white-space:nowrap}
+.tot{display:flex;justify-content:space-between;align-items:baseline;margin-top:14px;font-weight:700;font-size:15px}
+.tot b{font-family:"Bricolage Grotesque",sans-serif;font-size:44px;letter-spacing:-.03em}
+.tot s{color:var(--ink3);font-weight:400;margin-right:8px}
+.price{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:clamp(90px,13vw,150px);line-height:.85;color:var(--lime);letter-spacing:-.05em}
+.price s{font-size:.3em;color:#8d8878;font-weight:600;letter-spacing:-.02em;margin-left:12px}
+.ladder{font-family:"JetBrains Mono",monospace;font-size:12.5px;color:#b5b09f;margin-top:14px}
+.ol{list-style:none;margin-top:24px;display:grid;gap:13px}
+.ol li{display:grid;grid-template-columns:24px 1fr;gap:12px;color:#c9c4b4;font-size:16px}.ol b{color:#fffdf6}
+.ol i{width:22px;height:22px;border-radius:50%;background:var(--lime);color:var(--ink);display:grid;place-items:center;margin-top:2px}.ol svg{width:11px;height:11px}
+.guar{margin-top:26px;border:2px solid var(--lime);border-radius:16px;padding:20px;display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center}
+.seal{width:78px;height:78px;border-radius:50%;border:2px dashed var(--lime);display:grid;place-items:center;text-align:center;font-family:"JetBrains Mono",monospace;font-size:9.5px;letter-spacing:.1em;color:var(--lime);line-height:1.3}
+.seal b{display:block;font-family:"Bricolage Grotesque",sans-serif;font-size:30px;letter-spacing:-.02em;line-height:.9}
+.guar h3{font-size:24px;color:#fffdf6;letter-spacing:-.02em}.guar p{color:#c9c4b4;font-size:15px;margin-top:6px}
+/* limits */
+.lim{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:40px;border:2px dashed var(--ink);border-radius:18px;overflow:hidden}
+.lim div{padding:20px 16px;border-left:2px dashed var(--ink);font-size:14.5px;color:var(--ink2)}
+.lim div:first-child{border-left:0}.lim b{display:block;color:var(--ink);font-size:16px;line-height:1.25;margin-bottom:6px}
 /* faq */
-details{border-bottom:1px solid var(--line)}
-details:first-of-type{border-top:1.5px solid var(--ink)}
-summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:18px;padding:22px 0;font-size:19px;font-weight:600;line-height:1.3}
+details{border-bottom:1px solid var(--line)}details:first-of-type{border-top:2px solid var(--ink)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:18px;padding:21px 0;font-size:19px;font-weight:700;line-height:1.3;letter-spacing:-.01em}
 summary::-webkit-details-marker{display:none}
-summary:after{content:"+";font-family:"JetBrains Mono",monospace;font-weight:400;font-size:22px;color:var(--ink3)}
+summary:after{content:"+";font-family:"JetBrains Mono",monospace;font-weight:400;font-size:22px;color:var(--hot)}
 details[open] summary:after{content:"\2212"}
 details p{color:var(--ink2);padding:0 34px 24px 0;max-width:700px}
-/* footer */
-footer{border-top:1px solid var(--line);padding:36px 0 30px;font-size:13.5px;color:var(--ink3)}
-footer .row{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}
-footer a{text-decoration:underline;text-underline-offset:3px}
-.disc{margin-top:16px;font-size:12px;max-width:820px;line-height:1.6}
-/* sticky */
-.sticky{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(21,19,15,.96);color:#efe8d6;border-top:1px solid rgba(255,255,255,.12);transform:translateY(110%);transition:transform .25s}
+/* final */
+.final{text-align:center;position:relative;overflow:hidden;background:var(--lime);border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+.final h2{margin:14px auto 30px}.final .kick{justify-content:center;color:var(--ink2)}
+.final .btn{box-shadow:5px 5px 0 var(--hot)}
+footer{padding:34px 0 30px;font-size:13.5px;color:var(--ink3)}
+footer .row{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}footer a{text-decoration:underline;text-underline-offset:3px}
+.disc{margin-top:16px;font-size:12px;max-width:840px;line-height:1.6}
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--ink);color:#efece0;border-top:2px solid var(--lime);transform:translateY(110%);transition:transform .25s}
 .sticky.on{transform:none}
-.sticky .in{max-width:1120px;margin:0 auto;padding:11px 18px;display:flex;align-items:center;gap:14px}
-.sticky p{font-size:14px;line-height:1.3;flex:1;min-width:0}
-.sticky p b{color:var(--lime)}.sticky p span{display:block;font-size:12px;color:#9b9484;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sticky .btn{background:var(--lime);color:var(--ink);padding:12px 20px;font-size:15px;box-shadow:none;white-space:nowrap}
-@media(max-width:900px){
- .hero .grid,.two,.offer .box,.cols{grid-template-columns:1fr}
- .cards{grid-template-columns:1fr 1fr}
+.sticky .in{max-width:1160px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:14px}
+.sticky p{font-size:14px;line-height:1.3;flex:1;min-width:0}.sticky p b{color:var(--lime)}
+.sticky p span{display:block;font-size:12px;color:#a8a394;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sticky .btn{background:var(--lime);color:var(--ink);padding:11px 18px;font-size:15px;box-shadow:none;border-color:var(--lime);white-space:nowrap}
+@media(max-width:940px){
+ .hero .grid,.two,.offer .grid,.panel.on{grid-template-columns:1fr}
+ .strip .wrap{grid-template-columns:1fr 1fr}.strip div:nth-child(3){border-left:0;padding-left:0}.strip div:nth-child(n+3){border-top:1px solid rgba(255,255,255,.16)}
+ .cells{grid-template-columns:1fr 1fr}.cell{border-top:1px solid var(--line)}.cell:nth-child(odd){border-left:0}
+ .cell .n{top:10px;left:auto;right:10px}
+ .notes,.faults{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr}
+ .flow{grid-template-columns:1fr}.arrow{transform:rotate(90deg);padding:6px 0}
+ .lim{grid-template-columns:1fr}.lim div{border-left:0;border-top:2px dashed var(--ink)}.lim div:first-child{border-top:0}
  .top .micro{display:none}
 }
 @media(max-width:560px){
- body{font-size:16px}
- .cards{grid-template-columns:1fr}
- .tool{grid-template-columns:1fr;gap:6px}.tool .num{font-size:44px}
- .btn{width:100%}.cta{gap:14px}
- .guar{grid-template-columns:1fr}
- .math .row{grid-template-columns:1fr}.math .row em{text-align:left}
- .sticky .btn{width:auto}
+ .search{font-size:13px;padding:11px 12px}.search .st{display:none}#q{white-space:nowrap}
+ .sv{overflow-x:auto;-webkit-overflow-scrolling:touch}.sin{width:680px}.swipe{display:inline}
+ .receipt{transform:rotate(-.5deg);padding:22px 16px 26px;font-size:12.5px}
+ body{font-size:16px}.btn{width:100%}.cta{gap:14px}
+ .notes,.faults{grid-template-columns:1fr}
+ .rowcard{grid-template-columns:1fr 1fr}.rowcard div:first-child{grid-column:1/-1}
+ .fun .st.w2,.fun .st.w3,.fun .st.w4{margin:0}
+ .founder .box,.guar{grid-template-columns:1fr}
+ .sticky .btn{width:auto}.mapw,.street{box-shadow:6px 6px 0 var(--ink)}
 }
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 <script src="/legal.js" defer></script>
 <script>
@@ -221,310 +263,280 @@ fbq('track','ViewContent',{content_name:'Lead Hunter',content_ids:['leadhunter']
 </head>
 <body>
 
-<div class="top">
-  <span class="logo"><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="6.2" stroke="#c9f24b" stroke-width="2.2"/><circle cx="12" cy="12" r="1.9" fill="#c9f24b"/><path d="M12 2.6v3.6M12 17.8v3.6M2.6 12h3.6M17.8 12h3.6" stroke="#c9f24b" stroke-width="2.2" stroke-linecap="round"/></svg></i>LEAD HUNTER</span>
-  <span class="micro">A folder you run on your own computer · paid once</span>
-</div>
+<div class="top"><span class="logo"><i><svg width="17" height="17" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="6.2" stroke="#c9f24b" stroke-width="2.2"/><circle cx="12" cy="12" r="1.9" fill="#c9f24b"/><path d="M12 2.6v3.6M12 17.8v3.6M2.6 12h3.6M17.8 12h3.6" stroke="#c9f24b" stroke-width="2.2" stroke-linecap="round"/></svg></i>LEAD HUNTER</span><span class="micro">$47 once · runs on your own computer</span></div>
 
-<section class="hero" data-sec="hero">
- <div class="wrap grid">
+<section class="hero" data-sec="hero"><div class="wrap grid">
+ <div>
+  <span class="pill"><b></b>For people who sell to local businesses</span>
+  <h1>Google Maps shows you every local business. <span class="hl">Lead Hunter shows you which ones need you.</span></h1>
+  <p class="lead">Lead Hunter is a tool you run on your own computer. Type a trade and a city. It opens every business's website, keeps the ones with something broken and a checked email, and gives you a spreadsheet: <b>the fault, what to sell, the price.</b></p>
+  <div class="cta"><a class="btn big" href="https://buy.stripe.com/14A9AUfywf1SbQBgSQgA801">Get Lead Hunter, $47 <span class="arr">→</span></a><a class="link" href="#row">See a real row</a></div>
+  <div class="under"><span><svg viewBox="0 0 12 12"><path d="M2 6.3l2.6 2.6L10 3.4" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Paid once, no subscription</span><span><svg viewBox="0 0 12 12"><path d="M2 6.3l2.6 2.6L10 3.4" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>14-day refund</span><span><svg viewBox="0 0 12 12"><path d="M2 6.3l2.6 2.6L10 3.4" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Runs inside Claude Code or Codex</span></div>
+ </div>
+ <div>
+  <div class="mapw" aria-label="How one run works">
+   <div class="search"><span class="gt">&gt;</span><span id="q">find dentists in Leeds</span><span class="cur"></span><span class="st" id="st">searching</span></div>
+   <div class="map" id="map"><svg viewBox="0 0 1000 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<rect width="1000" height="700" fill="#eef0e6"/>
+<path d="M-20 520 C 180 470, 300 600, 520 560 S 860 470, 1020 540 L1020 640 C 860 580, 700 650, 520 650 S 200 590,-20 620Z" fill="#cfe3ec"/>
+<rect x="610" y="70" width="210" height="150" rx="16" fill="#dcebc6"/><rect x="90" y="330" width="150" height="110" rx="14" fill="#dcebc6"/>
+<g stroke="#fffdf6" stroke-width="22" stroke-linecap="round" fill="none"><path d="M-20 130 L1020 60"/><path d="M-20 300 L1020 250"/><path d="M-20 470 L1020 420"/><path d="M150 -20 L230 720"/><path d="M400 -20 L460 720"/><path d="M640 -20 L700 720"/><path d="M880 -20 L930 720"/></g>
+<g stroke="#fffdf6" stroke-width="9" stroke-linecap="round" fill="none"><path d="M-20 215 L1020 160"/><path d="M-20 385 L1020 335"/><path d="M280 -20 L350 720"/><path d="M530 -20 L585 720"/><path d="M770 -20 L815 720"/><path d="M40 -20 L95 720"/></g>
+<g stroke="#d9dccd" stroke-width="1.5" fill="none"><path d="M-20 130 L1020 60"/><path d="M-20 300 L1020 250"/><path d="M-20 470 L1020 420"/><path d="M150 -20 L230 720"/><path d="M400 -20 L460 720"/><path d="M640 -20 L700 720"/><path d="M880 -20 L930 720"/></g>
+</svg><div class="scan" id="scan"></div></div>
+   <div class="rowcard" id="rc"><div><small>What's wrong</small><span class="f" id="r1">Breaks on a phone</span></div><div><small>What to sell</small><span id="r2">Mobile-first redesign</span></div><div><small>What to charge</small><span id="r3">€400 to €900</span></div></div>
+  </div>
+  <p class="cap">How one run works. Illustration, not real businesses.</p>
+ </div>
+</div></section>
+
+<section class="strip"><div class="wrap">
+ <div><b>Paid once</b>No subscription, no credits, no API keys</div>
+ <div><b>Your machine</b>A folder you own, nothing in the cloud</div>
+ <div><b>21 country profiles</b>20 countries plus a worldwide mode</div>
+ <div><b>14-day refund</b>One email, money back</div>
+</div></section>
+
+<section data-sec="same street"><div class="wrap">
+ <span class="kick">Same street, two ways to see it</span>
+ <h2>A map gives you pins. <span class="hot">You need reasons.</span></h2>
+ <p class="lead">On a map every business looks the same. Lead Hunter opens each website and comes back with the one thing a pin can't tell you: what's wrong with it, and whether it's worth your email.</p>
+ <div class="toggle" id="tg"><button data-v="maps">What a map shows</button><button class="on" data-v="lh">What Lead Hunter shows</button></div>
+ <div class="street" id="street"><div class="sv"><div class="sin">
+  <img src="img/street.jpg" alt="A row of local shopfronts: barber, dentist, bakery, florist, cafe" width="1600" height="610" loading="lazy">
+  <span class="spin" style="left:14%"></span><span class="spin" style="left:32%"></span><span class="spin" style="left:50%"></span><span class="spin" style="left:69%"></span><span class="spin" style="left:87%"></span>
+  <span class="stag" style="left:14%"><b>breaks on a phone</b>sell: redesign</span>
+  <span class="stag skip" style="left:32%"><b>modern site</b>skip</span>
+  <span class="stag" style="left:50%"><b>no contact form</b>sell: booking fix</span>
+  <span class="stag skip" style="left:69%"><b>a chain</b>dropped</span>
+  <span class="stag" style="left:87%"><b>no website found</b>sell: new site</span>
+  </div></div><div class="scap" id="scap">Three of these are worth an email today. Two aren't. Now you know which.</div>
+ </div>
+ <p class="cap">Illustration.<span class="swipe"> Swipe sideways to see the whole street.</span></p>
+</div></section>
+
+<section data-sec="problem" style="padding-top:0"><div class="wrap">
+ <span class="kick">The part nobody pays you for</span>
+ <h2>Building the list eats the morning. The selling waits.</h2>
+ <div class="two">
+  <div class="pic"><img src="img/desk.jpg" alt="A desk covered in browser tabs, notes and a map full of identical pins" width="1400" height="1045" loading="lazy"></div>
   <div>
-    <span class="pill"><b></b>For people who sell to local businesses</span>
-    <h1>Your AI reads every local business website in town. <em><span class="mark">You pitch the broken ones.</span></em></h1>
-    <p class="lead">Type a trade and a city. Lead Hunter opens each business's website and hands you a spreadsheet of the ones with something broken: <b>what's wrong, what to sell them and what to charge</b>, with a checked email on every row.</p>
-    <p class="for">No more copying Google Maps into a spreadsheet, one tab at a time.</p>
-    <div class="cta">
-      <a class="btn big" href="https://buy.stripe.com/14A9AUfywf1SbQBgSQgA801">Get Lead Hunter, $47 <span class="arr">→</span></a>
-      <a class="link" href="#brief">See a real brief it wrote</a>
-    </div>
-    <ul class="checks">
-      <li><span class="tick"><svg viewBox="0 0 12 12"><path d="M2 6.3l2.6 2.6L10 3.4" stroke="#c9f24b" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>It works on your city, or you get your $47 back.</b> Fourteen days, one email, no form to fill in.</span></li>
-      <li><span class="tick"><svg viewBox="0 0 12 12"><path d="M2 6.3l2.6 2.6L10 3.4" stroke="#c9f24b" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>A reason to write, on every row.</b> No mobile layout. No HTTPS. Untouched since 2022. No contact form. Read off their own site, so line one of your email is true.</span></li>
-      <li><span class="tick"><svg viewBox="0 0 12 12"><path d="M2 6.3l2.6 2.6L10 3.4" stroke="#c9f24b" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>The junk never reaches you.</b> Chains, directories, portals and domains that can't receive mail are dropped before the file is written.</span></li>
-      <li><span class="tick"><svg viewBox="0 0 12 12"><path d="M2 6.3l2.6 2.6L10 3.4" stroke="#c9f24b" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>It tells you when not to bother.</b> A business with a modern site gets marked skip. Anything it couldn't check is marked ⚠ and never guessed.</span></li>
-    </ul>
-    <span class="micro">Runs inside Claude Code or Codex · Mac, Windows, Linux · pay once, no subscription, no API keys</span>
-  </div>
-  <div>
-    <div class="stackbox" aria-label="What Lead Hunter checks on every business">
-      <div class="plate">Your AI checks these<br>on every business.</div>
-      <div class="spine a"><span class="n">FAULT 01</span><span class="t">No website at all</span></div>
-      <div class="spine b"><span class="n">FAULT 02</span><span class="t">The site doesn't load</span></div>
-      <div class="spine e"><span class="n">FAULT 03</span><span class="t">Breaks on a phone</span></div>
-      <div class="spine c"><span class="n">FAULT 04</span><span class="t">No HTTPS, "Not secure"</span></div>
-      <div class="spine d"><span class="n">FAULT 05</span><span class="t">Untouched for years</span></div>
-      <div class="spine f"><span class="n">FAULT 06</span><span class="t">No contact or booking form</span></div>
-      <div class="spine b"><span class="n">DROP 07</span><span class="t">Email domain is dead</span></div>
-      <div class="spine a"><span class="n">DROP 08</span><span class="t">It's a chain, head office</span></div>
-      <div class="spine e"><span class="n">DROP 09</span><span class="t">It's a directory, not a business</span></div>
-    </div>
-    <p class="stats">Nine tools in the folder · 21 country profiles · no API keys</p>
+   <ul class="pains">
+    <li><i>1</i><div><b>You copy it out by hand.</b><span>Map, spreadsheet, contact page, because the email is never on the front. Repeat two hundred times.</span></div></li>
+    <li><i>2</i><div><b>Half of it is junk.</b><span>Directories. Chains with a head office. Addresses at domains that died years ago.</span></div></li>
+    <li><i>3</i><div><b>The rows that survive say nothing.</b><span>A name and a phone number. No idea what's wrong with their site, so no idea what to write.</span></div></li>
+   </ul>
+   <div class="quote">"2-3 days to have a list of 100 quality leads"<small>a web agency owner on r/Entrepreneur, describing doing it by hand</small></div>
   </div>
  </div>
-</section>
+</div></section>
 
-<section class="manifesto" data-sec="not a list">
- <div class="wrap">
-  <h2>You're not getting a list.</h2>
-  <p>A list is names and phone numbers. Every scraper sells one, and you still have to open two hundred websites to find out who's worth an email. What you get here is the reading already done: someone opened each site, wrote down what's broken, what job fixes it and what that job costs. That someone is the AI you already have open.</p>
- </div>
-</section>
-
-<section id="brief" data-sec="real brief">
- <div class="wrap">
-  <span class="kick">One of the twenty · real output from a real run</span>
-  <h2>This is what lands <em>on your desktop.</em></h2>
-  <div class="two">
-   <div class="brief">
-    <div class="bar"><span>prospect-teardown.md</span><span>01 / 20</span></div>
-    <div class="in">
-      <h3>Hair salon, name withheld <span class="score">🔥 94</span></h3>
-      <div class="meta">📍 Osijek, HR · ✉ email on file ✓ · ✆ phone on file ✓</div>
-      <h4>Digital audit</h4>
-      <ul>
-        <li>Website loads: <span class="yes">yes</span> · HTTPS: <span class="yes">yes</span> · Mobile friendly: <span class="no">no</span></li>
-        <li>Last updated (© year): 2022 <span class="warn">⚠ 4 yrs old</span></li>
-        <li>Contact form: <span class="no">none found</span></li>
-        <li>Reviews, revenue, staff size: <span class="warn">⚠ not verified</span></li>
-      </ul>
-      <h4>3 ways they're losing money</h4>
-      <ul>
-        <li>No mobile layout. Most local searches happen on a phone, and a broken phone view means lost bookings every day.</li>
-        <li>The site hasn't been touched in years. It signals "maybe closed" and quietly loses trust.</li>
-        <li>No contact or booking form. Interested visitors have no easy way to get in touch and drop off.</li>
-      </ul>
-      <h4>Pitch angle</h4>
-      <ul><li>Their site is broken on phones. A modern, mobile-first rebuild is an easy yes.</li></ul>
-      <div class="sell">Sell: <b>a mobile-first redesign</b> → recommended <b>€400 to €900</b></div>
-      <h4>When not to contact</h4>
-      <ul><li>Anything marked ⚠ is unverified. Confirm it before you put it in an email.</li></ul>
-    </div>
-   </div>
-   <div class="aside">
-    <p>Read it again as an email.</p>
-    <p>The opening line is there. So is the reason it's true, the thing to sell, and the number for the proposal. You didn't open their website. You didn't hunt for the address. You didn't guess the price.</p>
-    <p>Up to twenty of these come out of one search. The price bands are yours: set them in your own currency and every brief uses them.</p>
-    <p>And look at the two ⚠ marks. That's the tool refusing to invent a fact. It couldn't check the reviews, so it says so.</p>
-    <p class="note">Real output from a run on 27 August. Name and contact details removed.</p>
-    <div class="cta"><a class="btn" href="https://buy.stripe.com/14A9AUfywf1SbQBgSQgA801">Get Lead Hunter, $47 <span class="arr">→</span></a></div>
-   </div>
+<section class="dark" id="row" data-sec="one row"><div class="wrap">
+ <span class="kick">One real row</span>
+ <h2>Six cells. Everything you need to write the email.</h2>
+ <p class="lead">This is a row from a real run on 27 August. Only the name and the contact details are removed.</p>
+ <div class="sheet"><div class="bar"><i></i><i></i><i></i>hair-salon-osijek_scored.xlsx · row 1</div>
+  <div class="cells">
+   <div class="cell"><span class="n">1</span><small>Business</small><div>Hair salon, Osijek<br><span style="font-weight:400;color:var(--ink3)">name withheld</span></div></div>
+   <div class="cell"><span class="n">2</span><small>Email</small><div>on file ✓<br><span style="font-weight:400;color:var(--ink3)">domain accepts mail</span></div></div>
+   <div class="cell c3"><span class="n">3</span><small>What's wrong</small><div>Not mobile friendly · © 2022 · no contact form</div></div>
+   <div class="cell c4"><span class="n">4</span><small>What to sell</small><div>A mobile-first redesign</div></div>
+   <div class="cell c5"><span class="n">5</span><small>What to charge</small><div>€400 to €900</div></div>
+   <div class="cell"><span class="n">6</span><small>Score</small><div style="font-size:26px;font-family:'Bricolage Grotesque',sans-serif">94</div></div>
   </div>
  </div>
-</section>
-
-<section data-sec="who it is for">
- <div class="wrap">
-  <span class="kick">Put it to work</span>
-  <h2>Start with <em>what you sell.</em></h2>
-  <div class="cards">
-   <div class="card"><h3>You build websites.</h3><p>The brief names the fault and the job: breaks on a phone, no contact form, untouched since 2022. A redesign, a new site or a fix, with the price band already on it.</p><span class="tag">Redesigns · new sites · fixes</span></div>
-   <div class="card"><h3>You do SEO.</h3><p>A site with no HTTPS, or one that falls apart on a phone, is a conversation you can open with a fact. The flags show which businesses to write to first.</p><span class="tag">Local SEO · technical fixes</span></div>
-   <div class="card"><h3>You run ads.</h3><p>A site that doesn't load or breaks on a phone wastes every click sent to it. You see that before you pitch the campaign, and you say it in line one.</p><span class="tag">Google Ads · Meta · landing pages</span></div>
-   <div class="card"><h3>You sell software.</h3><p>Booking, reviews, POS. A checked email on every row and "no contact or booking form" as a flag you can sort by, instead of blasting the whole niche.</p><span class="tag">Salons · clinics · trades</span></div>
-  </div>
+ <div class="notes">
+  <div><b><i>1</i>A real local business</b>Not a chain, not a directory, not a portal. Those were thrown out before this row was written.</div>
+  <div><b><i>2</i>An address that can receive mail</b>Taken from the business's own contact page, then the domain is checked. Dead domains are dropped.</div>
+  <div><b><i>3</i>The fault, read off their site</b>The tool opened the website and wrote down what it saw. What it couldn't check is marked ⚠, never guessed.</div>
+  <div><b><i>4</i>The job that fixes it</b>New website, redesign or a small fix, picked from the biggest fault on the site.</div>
+  <div><b><i>5</i>A price band for the proposal</b>From bands you set yourself, in your own currency. These are the defaults.</div>
+  <div><b><i>6</i>Who to write to first</b>0 to 100. More broken and easier to reach scores higher. A modern site sinks to the bottom.</div>
  </div>
-</section>
+ <div class="cta"><a class="btn lime" href="https://buy.stripe.com/14A9AUfywf1SbQBgSQgA801">Get Lead Hunter, $47 <span class="arr">→</span></a></div>
+</div></section>
 
-<section data-sec="problem">
- <div class="wrap">
-  <span class="kick">The old way</span>
-  <h2>The list eats the morning. <em>The selling waits.</em></h2>
-  <div class="two">
-   <div class="aside">
-    <p style="font-family:Inter,sans-serif;font-size:18px;line-height:1.65;color:var(--ink2)">You open a map, type the trade and the city, and start copying. Then the contact page, because the address is never on the front. Half of what you collect is directories. Most of the rest is info@. Some of the domains died years ago.</p>
-    <p>The morning is gone and you haven't pitched anyone. And the rows you did keep say nothing: a name, a phone, no idea what's wrong with their site or what you'd even offer.</p>
-    <p>That's a list problem, and a list is something a tool can build while you do the part you're good at.</p>
-   </div>
-   <div class="old">
-    <div class="h">leads-by-hand.txt · what the copy-paste hour leaves you</div>
-    <div class="r"><span>muenchen-branchenbuch.de</span><span class="x">directory</span></div>
-    <div class="r"><span>info@friseur-portal-24.de</span><span class="x">aggregator</span></div>
-    <div class="r"><span>kontakt@salon-offline.de</span><span class="x">dead domain</span></div>
-    <div class="r"><span>zentrale@friseurkette.de</span><span class="x">chain, head office</span></div>
-    <div class="r"><span>info@salon-mitte.de</span><span class="q">? what do I even say</span></div>
-    <small>Illustrative, not a real export.</small>
-   </div>
-  </div>
+<section data-sec="row to email"><div class="wrap">
+ <span class="kick">What you do with it</span>
+ <h2>The brief on the left. <span class="hot">Your email on the right.</span></h2>
+ <p class="lead">For the top twenty rows it writes a short brief like this one. You write the email, and every fact in it is already on the page.</p>
+ <div class="flow">
+  <div class="paper"><h4>Brief 01 / 20 · written by the tool</h4>
+   <ul><li>Website loads: yes. HTTPS: yes. Mobile friendly: <b>no</b>.</li><li>Last updated: 2022 <span class="warn">⚠ 4 yrs old</span></li><li>Contact form: <b>none found</b></li><li>Reviews, revenue, staff size: <span class="warn">⚠ not verified</span></li><li>Pitch angle: their site is broken on phones. A mobile-first rebuild is an easy yes.</li></ul>
+   <div class="sell">Sell: a mobile-first redesign → recommended €400 to €900</div></div>
+  <div class="arrow">→</div>
+  <div class="paper mail"><h4>Your email · you write this</h4>
+   <div class="sub">Subject: your site on a phone</div>
+   <p>Hi,</p><p>I opened your salon's site on my phone and <mark>the page doesn't fit the screen</mark>, and <mark>there's no form to book or ask a question</mark>.</p><p>I rebuild sites for salons so they work on a phone first. Want me to send over what that would look like for yours?</p>
+   <p class="micro" style="margin-top:14px">Example. The highlighted parts come straight from the brief.</p></div>
  </div>
-</section>
+</div></section>
 
-<section class="founder" data-sec="founder">
- <div class="wrap">
-  <span class="kick">Who built it</span>
-  <h2>I bought the other ones first.</h2>
-  <blockquote>
-   <p>I kept paying for scrapers. Every one of them handed me the same file: directories in it, portals in it, dead addresses in it, and no way to tell which row was worth an email. I cleaned those by hand for longer than I want to admit.</p>
-   <p>Not one of them gave me the thing I'd actually asked for. So I wrote it. It throws out the junk before I see it, scores what's left, and tells me what to say to the first twenty.</p>
-   <p>That's the whole product. If it doesn't do that for you, take the refund.</p>
-  </blockquote>
-  <p class="sig">Leon Ilišin · built it for my own outreach</p>
+<section data-sec="six faults" style="padding-top:0"><div class="wrap">
+ <span class="kick">What it looks for</span>
+ <h2>Six faults. Each one is a job you can sell.</h2>
+ <div class="faults">
+  <div class="fault"><div class="shot"><div class="ph"><div class="desk"><div class="ln h"></div><div class="ln"></div><div class="ln"></div><div class="ln s"></div><div class="ln"></div><div class="ln"></div><div class="ln s"></div></div><div class="cut"></div></div></div><div class="b"><h3>Breaks on a phone</h3><p>No mobile layout. Most local searches happen on a phone.</p><span class="s">sell: mobile-first redesign</span></div></div>
+  <div class="fault"><div class="shot"><div class="br"><div class="u"><span style="color:var(--hot);font-weight:700">⚠ Not secure</span> salon-site.example</div><div class="pg"><div class="ln h"></div><div class="ln"></div><div class="ln s"></div></div></div></div><div class="b"><h3>No HTTPS</h3><p>The browser warns every visitor before they read a word.</p><span class="s">sell: mobile-first redesign</span></div></div>
+  <div class="fault"><div class="shot"><div class="br"><div class="u">salon-site.example</div><div class="pg" style="place-items:center"><div class="err">:(</div><div style="color:var(--ink3)">this site can't be reached</div></div></div></div><div class="b"><h3>The site doesn't load</h3><p>Visitors hit an error page and leave.</p><span class="s">sell: a new website</span></div></div>
+  <div class="fault"><div class="shot"><div class="br"><div class="u">salon-site.example</div><div class="pg"><div class="ln"></div><div class="ln s"></div><div style="border-top:1px dashed var(--ink3);padding-top:6px;margin-top:6px;text-align:center">© <b style="color:var(--hot);font-size:14px">2019</b> all rights reserved</div></div></div></div><div class="b"><h3>Untouched for years</h3><p>An old © year in the footer reads as "maybe closed".</p><span class="s">sell: a design refresh</span></div></div>
+  <div class="fault"><div class="shot"><div class="br"><div class="u">salon-site.example/contact</div><div class="pg"><div class="ln h"></div><div style="border:1.5px dashed var(--hot);border-radius:6px;padding:10px;text-align:center;color:var(--hot)">no form here</div></div></div></div><div class="b"><h3>No contact or booking form</h3><p>Interested visitors have no easy way to get in touch.</p><span class="s">sell: a contact or booking upgrade</span></div></div>
+  <div class="fault"><div class="shot"><div class="br"><div class="u">search: "salon name"</div><div class="pg"><div class="ln s"></div><div class="ln"></div><div style="color:var(--hot);font-weight:700;text-align:center;margin-top:4px">no website found</div></div></div></div><div class="b"><h3>No website at all</h3><p>Everyone who looks them up finds nothing. Marked with a ? until you confirm it.</p><span class="s">sell: a new website</span></div></div>
  </div>
-</section>
+ <p class="lead" style="font-size:16px">It also notes a free gmail address and a missing phone number. And a business whose site is already modern gets marked skip, so you don't waste an email on it.</p>
+</div></section>
 
-<section data-sec="what you get">
- <div class="wrap">
-  <span class="kick">Nine tools · one folder</span>
-  <h2>What you get, <em>one by one.</em></h2>
-  <p class="lead" style="margin-top:18px">No tiers and no add-ons. Everything below is in the download.</p>
-  <div class="tools">
-   <div class="tool"><div class="num">1</div><div><span class="file">leadhunter.py · the scraper</span><h3>It finds the real local businesses, in their own language.</h3><p>You type "barbers in Munich". It turns the trade into what locals search for (barber becomes friseur), searches the local web, opens each business's own contact page for the address, and writes Excel and CSV to your desktop. Eleven columns: email, company, trade, city, country, website, phone, source, type, status, date.</p><div class="chips"><span class="chip">21 country profiles</span><span class="chip">trade translated per country</span><span class="chip">Excel + CSV</span></div></div></div>
-   <div class="tool"><div class="num">2</div><div><span class="file">the filter</span><h3>It throws the junk out before you see it.</h3><p>Every lead tool sells you what it found. This one is built on what it throws away. A domain that shows up across many cities is a chain. A page that lists other businesses is a directory. A domain with no mail record can't receive your email. None of them reach the file.</p><div class="chips"><span class="chip out">chains</span><span class="chip out">directories</span><span class="chip out">portals</span><span class="chip out">institutions</span><span class="chip out">dead email domains</span></div></div></div>
-   <div class="tool"><div class="num">3</div><div><span class="file">score.py · the Lead Scorer</span><h3>It opens every website and scores what it sees, 0 to 100.</h3><p>The more that's wrong and the easier they are to reach, the higher the score. A business with a modern site drops to the bottom, because they don't need you. The file comes back sorted, best first, with the flags that explain each score.</p><div class="chips"><span class="chip hot">not mobile</span><span class="chip hot">site down</span><span class="chip hot">no HTTPS</span><span class="chip hot">stale since ©2022</span><span class="chip hot">no contact form</span><span class="chip hot">no website</span><span class="chip">modern site: skip</span></div></div></div>
-   <div class="tool"><div class="num">4</div><div><span class="file">teardown.py · the Prospect Teardown</span><h3>It writes the pitch for the top twenty.</h3><p>One short brief per business: the audit, up to three ways they're losing money, the angle, the job to sell and a price band. It also tells you when not to contact someone. If only one problem is real, it lists one and says it isn't padding.</p><div class="chips"><span class="chip">new website €600 to €1,200</span><span class="chip">redesign €400 to €900</span><span class="chip">fix €150 to €400</span><span class="chip">bands and currency are yours to set</span></div></div></div>
-   <div class="tool"><div class="num">5</div><div><span class="file">the Control Skill</span><h3>You never type a command.</h3><p>The folder ships with instruction files for Claude Code and Codex. Open it in either one and ask in plain words: "find dentists in Leeds", "score that list", "teardown of the top 20". The assistant picks the country profile, runs the tools and opens the file.</p></div></div>
-   <div class="tool"><div class="num">6</div><div><span class="file">MASTER file · one per country</span><h3>Every search adds to one list you own.</h3><p>Each run appends to a master file for that country, with duplicates removed. Search ten trades in one city and you have one clean file, and countries never mix.</p></div></div>
-   <div class="tool"><div class="num">7</div><div><span class="file">tools/batch.py</span><h3>A whole region while you do something else.</h3><p>Give it a list of trades and a list of cities and it works through every pair. If it stops halfway, it picks up where it left off.</p></div></div>
-   <div class="tool"><div class="num">8</div><div><span class="file">tools/scrub.py · tools/validate.py</span><h3>It cleans the lists you already have.</h3><p>Run the same filter over an old export, and re-check which email domains still accept mail. The check is a DNS lookup. Nothing is ever sent to anyone.</p></div></div>
-   <div class="tool"><div class="num">9</div><div><span class="file">the guide</span><h3>A setup guide for people who don't code.</h3><p>Step by step for Mac, Windows and Linux, written for someone who has never opened a terminal. Twelve months of updates come with it, for when search engines change.</p></div></div>
-  </div>
+<section data-sec="discard" style="background:var(--bg2)"><div class="wrap">
+ <span class="kick">What never reaches your file</span>
+ <h2>Every lead tool sells you what it found. This one is built on what it throws away.</h2>
+ <div class="fun">
+  <div class="st"><b>Everything the search finds</b><span class="micro">trade translated into the local language first</span></div>
+  <div class="dn">↓</div>
+  <div class="st w2"><b>Junk out</b><span class="outc">directories</span><span class="outc">chains</span><span class="outc">portals</span><span class="outc">institutions</span></div>
+  <div class="dn">↓</div>
+  <div class="st w3"><b>Dead addresses out</b><span class="outc">domains that can't receive mail</span></div>
+  <div class="dn">↓</div>
+  <div class="st w4"><b>Real local businesses, scored and sorted</b><span class="micro" style="color:var(--ink)">then a brief for the top twenty</span></div>
  </div>
-</section>
+ <p class="lead" style="font-size:16px">The email check is a DNS lookup. Nothing is ever sent to anyone to test an address.</p>
+</div></section>
 
-<section data-sec="how it runs">
- <div class="wrap">
-  <span class="kick">How it runs</span>
-  <h2>One sentence in. <em>A file out.</em></h2>
-  <div class="two">
-   <ol class="steps">
-    <li><div><b>Install it once.</b><span>The guide walks you through it. A folder on your own machine, nothing in the cloud, no account with me.</span></div></li>
-    <li><div><b>Ask in plain words.</b><span>Open the folder in Claude Code or Codex and type the trade and the city. A plain terminal works too, if you prefer one.</span></div></li>
-    <li><div><b>Open the file.</b><span>Excel and CSV, scored and sorted, plus the briefs for the top twenty. Then write to the first one.</span></div></li>
+<section data-sec="what you sell"><div class="wrap">
+ <span class="kick">Pick what you sell</span>
+ <h2>The same file, read four ways.</h2>
+ <div class="tabs" id="tabs"><button class="on" data-t="0">I build websites</button><button data-t="1">I do SEO</button><button data-t="2">I run ads</button><button data-t="3">I sell software</button></div>
+ <div class="panel on"><div><h3>Every flag is a job with a price on it.</h3><p>Breaks on a phone, no contact form, untouched since 2022, no site at all. The brief names the fault, the job that fixes it (new site, redesign or fix) and the band to quote.</p></div><div class="flags"><span class="flag">not mobile</span><span class="flag">site down</span><span class="flag">no website?</span><span class="flag">stale ©</span><span class="flag">no contact form</span><span class="flag">no HTTPS</span></div></div>
+ <div class="panel"><div><h3>Open with a fact they can check in ten seconds.</h3><p>No HTTPS and a layout that breaks on a phone are things a business owner can see for themselves. The flags show who to write to first and what your first line is.</p></div><div class="flags"><span class="flag">no HTTPS</span><span class="flag">not mobile</span><span class="flag">stale ©</span><span class="flag q">modern site: skip</span></div></div>
+ <div class="panel"><div><h3>See the landing page problem before you pitch the campaign.</h3><p>A site that doesn't load or falls apart on a phone wastes every click sent to it. You know that before the first email, and you say it in line one.</p></div><div class="flags"><span class="flag">site down</span><span class="flag">not mobile</span><span class="flag">no contact form</span></div></div>
+ <div class="panel"><div><h3>Sort a whole niche by the gap your product fills.</h3><p>Booking, reviews, POS. "No contact or booking form" is a flag you can sort by, with a checked email on every row, instead of blasting every salon in the city.</p></div><div class="flags"><span class="flag">no contact form</span><span class="flag">no website?</span><span class="flag">free email</span></div></div>
+</div></section>
+
+<section data-sec="how it runs" style="padding-top:0"><div class="wrap">
+ <span class="kick">How it runs</span>
+ <h2>You ask in plain words. It does the rest.</h2>
+ <div class="steps">
+  <div class="step"><i>STEP 1</i><h3>Install the folder once.</h3><p>A guide walks you through it on Mac, Windows or Linux, written for people who don't code.</p></div>
+  <div class="step"><i>STEP 2</i><h3>Type a trade and a city.</h3><p>Open the folder in Claude Code or Codex and ask. A plain terminal works too.</p></div>
+  <div class="step"><i>STEP 3</i><h3>Open the file.</h3><p>Excel and CSV on your desktop, scored and sorted, plus the briefs for the top twenty.</p></div>
+ </div>
+ <div class="term"><div>&gt; find barbers in Munich</div><div class="d">✓ translating the trade for Germany · barber to friseur</div><div class="d">✓ dropping chains, directories, dead addresses</div><div class="d">✓ checking each email domain can receive mail</div><div class="d">✓ opening each website · scoring 0 to 100</div><div class="l">✓ done · file opened · top 20 briefs written</div></div>
+ <div class="runs">Then keep going: <span class="chip">score that list</span><span class="chip">teardown of the top 20</span><span class="chip">now do dentists in Leeds</span></div>
+</div></section>
+
+<section class="founder" data-sec="founder"><div class="wrap"><div class="box">
+ <div class="av">LI</div>
+ <div><span class="kick">Why this exists</span><h2 style="margin-top:12px">I bought the other ones first.</h2>
+ <p>I kept paying for scrapers. Every one handed me the same file: directories in it, portals in it, dead addresses in it, and no way to tell which row was worth an email.</p>
+ <p>So I wrote the thing I'd actually asked for. It throws out the junk before I see it, scores what's left, and tells me what to say to the first twenty. If it doesn't do that for you, take the refund.</p>
+ <p class="sig">Leon Ilišin · built it for my own outreach</p></div>
+</div></div></section>
+
+<section class="dark offer" id="offer" data-sec="offer"><div class="wrap">
+ <span class="kick">The offer</span>
+ <h2>One folder. One payment. Every city you'll ever pitch.</h2>
+ <div class="grid">
+  <div class="receipt"><h3>LEAD HUNTER</h3><div class="sm">what's in the folder</div>
+   <ol>
+    <li><span>01 The scraper</span><span>21 profiles</span></li>
+    <li><span>02 The junk filter</span><span>built in</span></li>
+    <li><span>03 Lead Scorer</span><span>0 to 100</span></li>
+    <li><span>04 Prospect Teardown</span><span>top 20 briefs</span></li>
+    <li><span>05 Control Skill</span><span>Claude Code · Codex</span></li>
+    <li><span>06 Master file per country</span><span>no duplicates</span></li>
+    <li><span>07 Batch mode</span><span>trade × city</span></li>
+    <li><span>08 Scrub + re-verify</span><span>for old lists</span></li>
+    <li><span>09 Setup guide</span><span>no code needed</span></li>
+    <li><span>Updates</span><span>12 months</span></li>
+    <li><span>Searches, cities, trades</span><span>no limit</span></li>
    </ol>
-   <div class="term">
-    <div class="dots"><i></i><i></i><i></i></div>
-    <div>&gt; find barbers in Munich</div>
-    <div class="d">✓ translating the trade for Germany · barber to friseur</div>
-    <div class="d">✓ dropping chains, directories, dead addresses</div>
-    <div class="d">✓ checking each email domain is live</div>
-    <div class="d">✓ opening each website · scoring</div>
-    <div class="l">✓ done · top 20 briefs written</div>
-   </div>
+   <div class="tot"><span>TOTAL, PAID ONCE</span><span><s>$67</s><b>$47</b></span></div>
+  </div>
+  <div>
+   <div class="price">$47<s>$67</s></div>
+   <p class="ladder">Launch price for the first 100 installs. Then $67.</p>
+   <ul class="ol">
+    <li><i><svg viewBox="0 0 12 12"><path d="M2 6.3l2.6 2.6L10 3.4" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span><b>No monthly bill.</b> It's a folder on your machine. There's no service I run for you, so there's nothing to charge each month.</span></li>
+    <li><i><svg viewBox="0 0 12 12"><path d="M2 6.3l2.6 2.6L10 3.4" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span><b>No credits and no API keys.</b> Run any trade in any city, as often as you like.</span></li>
+    <li><i><svg viewBox="0 0 12 12"><path d="M2 6.3l2.6 2.6L10 3.4" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span><b>The list is yours.</b> Searched fresh when you ask, so nobody else is emailing the same export.</span></li>
+   </ul>
+   <div class="cta"><a class="btn big lime" href="https://buy.stripe.com/14A9AUfywf1SbQBgSQgA801">Get Lead Hunter, $47 <span class="arr">→</span></a></div>
+   <p class="ladder">The download link arrives by email right after payment.</p>
+   <div class="guar"><div class="seal"><span><b>14</b>DAYS<br>REFUND</span></div><div><h3>Run it on your own city first.</h3><p>Buy it, run one search, open the file. If it isn't what this page says it is, write to getleadhunter@gmail.com within 14 days and your $47 comes back.</p></div></div>
   </div>
  </div>
-</section>
+</div></section>
 
-<section data-sec="for and not for">
- <div class="wrap">
-  <span class="kick">Before you buy</span>
-  <h2>Who it's for, <em>and who should skip it.</em></h2>
-  <div class="cols">
-   <div class="col y"><h3>Buy it if</h3><ul>
-    <li><i>✓</i><span>You'd rather send twenty emails with a reason in the first line than two hundred with none.</span></li>
-    <li><i>✓</i><span>You'd rather own your list than rent one everybody else is emailing this week.</span></li>
-    <li><i>✓</i><span>You have Claude Code or Codex open most days, or you're willing to follow a guide once.</span></li>
-   </ul></div>
-   <div class="col n"><h3>Skip it if</h3><ul>
-    <li><i>✕</i><span>You want a done-for-you database that someone else keeps current.</span></li>
-    <li><i>✕</i><span>You want the tool to send the emails. It doesn't, and it won't.</span></li>
-    <li><i>✕</i><span>You're expecting guaranteed results. Nobody can give you those.</span></li>
-   </ul></div>
-  </div>
-  <div class="col limits"><h3>Five limits, so you read them now and not after you pay</h3><ul>
-    <li><i>1</i><span><b>It doesn't send emails.</b> It builds the list and writes the briefs. Sending is yours, in your own tool.</span></li>
-    <li><i>2</i><span><b>It depends on public search engines.</b> When they change, it occasionally needs an update.</span></li>
-    <li><i>3</i><span><b>It isn't 100% accurate.</b> Check anything you're about to put in front of a client.</span></li>
-    <li><i>4</i><span><b>Twenty briefs is the cap, not a promise.</b> A narrow trade in a small town gives you what it finds, and says how many.</span></li>
-    <li><i>5</i><span><b>Updates run for 12 months.</b> After that your version keeps working. You just stop getting new ones.</span></li>
-  </ul></div>
+<section data-sec="limits"><div class="wrap">
+ <span class="kick">Read this before you pay</span>
+ <h2>Five things it won't do.</h2>
+ <div class="lim">
+  <div><b>It won't send emails.</b>It builds the list and writes the briefs. Sending is yours.</div>
+  <div><b>It isn't 100% accurate.</b>Check anything before it goes in front of a client.</div>
+  <div><b>Twenty briefs is a cap, not a promise.</b>A small town gives what it finds, and says how many.</div>
+  <div><b>It depends on public search engines.</b>When they change, it sometimes needs an update.</div>
+  <div><b>Updates run 12 months.</b>After that your version keeps working.</div>
  </div>
-</section>
+</div></section>
 
-<section data-sec="the math">
- <div class="wrap narrow">
-  <span class="kick">What the same work costs</span>
-  <h2>The math</h2>
-  <div class="math" id="math">
-   <div class="row"><div><b>Doing it by hand</b><span>Maps, a spreadsheet, a contact page, repeat. Then open every site to see who's worth it.</span></div><em>your mornings</em></div>
-   <div class="row"><div><b>A rented scraper</b><span>Billed per month or per result, for a raw export you still clean and still read yourself.</span></div><em>every month</em></div>
-   <div class="row"><div><b>A contact database</b><span>Built for B2B tech. For barbers and dentists it's a head office and a contact who left.</span></div><em>every month</em></div>
-   <div class="row"><div><b>A freelancer to build and audit the list</b><span>Someone opens each site and writes notes. Paid per list, every time you need a new city.</span></div><em>per list</em></div>
-   <div class="row me"><div><b>Lead Hunter</b><span style="color:var(--ink)">Any trade, any city, as often as you like.</span></div><em>$47, once</em></div>
-  </div>
- </div>
-</section>
+<section data-sec="faq" style="padding-top:0"><div class="wrap narrow">
+ <span class="kick">Questions</span><h2 style="margin-bottom:34px">Before you buy</h2>
+ <details><summary>Is this a Google Maps scraper?</summary><p>No. It doesn't pull pins from a map. It searches the web for the trade and city you ask for, goes to each business's own website, and reads it. That's why it can tell you what's wrong with the site, which a map listing never could.</p></details>
+ <details><summary>Won't plain Claude or ChatGPT do this for me?</summary><p>Ask a chat window for "barbers in Munich with bad websites" and you get a few names and some guesses. It can't work through hundreds of search results, open every contact page, check each email domain and write a spreadsheet from one sentence. The folder is the set of tools that does that work, plus the instructions that let your assistant drive them.</p></details>
+ <details><summary>Do I need to know how to code?</summary><p>No. You open the folder in Claude Code or Codex and ask in plain language. The guide covers setup step by step, and a terminal is there if you prefer one.</p></details>
+ <details><summary>Do I need Claude Code or Codex? An API key? A subscription?</summary><p>No API key, no subscription and no account with me. Claude Code and Codex are separate products with their own plans, and with either one you simply ask for a city. Neither is required: the guide shows the terminal route, same file, same result.</p></details>
+ <details><summary>Will the emails be info@ addresses?</summary><p>You get the address the business publishes on its own contact page. For a small local business that's often the inbox the owner reads. It doesn't promise an owner's name and it doesn't invent one. It does check that the domain can receive mail, and drops the ones that can't.</p></details>
+ <details><summary>Which countries does it cover?</summary><p>Twenty countries have their own profile: Croatia, Slovenia, Germany, Austria, Czechia, Hungary, Poland, Italy, France, Spain, Netherlands, Belgium, United Kingdom, Ireland, United States, Sweden, Norway, Denmark, Finland and Iceland. Everywhere else runs in worldwide mode. Coverage varies: the profiles I use myself are the sharpest.</p></details>
+ <details><summary>Does it work on Windows?</summary><p>Yes. Mac, Windows and Linux.</p></details>
+ <details><summary>Is this allowed?</summary><p>It collects contact details that businesses publish about themselves. How you use them is on you: follow the law where you send (GDPR, CAN-SPAM), keep it to genuine business outreach and always offer a way to opt out. Automated searching can conflict with a search engine's terms, so run it at a sensible pace.</p></details>
+ <details><summary>Why $47?</summary><p>Launch price for the first 100 installs. Then $67. I count the installs and change the price when it hits.</p></details>
+ <details><summary>How do refunds work?</summary><p>Fourteen days from purchase. Write to getleadhunter@gmail.com and you get your money back.</p></details>
+</div></section>
 
-<section class="offer" id="offer" data-sec="offer">
- <div class="wrap">
-  <span class="kick">The offer</span>
-  <h2>Lead Hunter, <em>$47 one time.</em></h2>
-  <div class="box">
-   <div>
-    <div class="price"><b>$47</b><s>$67</s></div>
-    <p class="ladder">Launch price for the first 100 installs · then $67</p>
-    <ul class="checks">
-      <li><span class="tick"><svg viewBox="0 0 12 12"><path d="M2 6.3l2.6 2.6L10 3.4" stroke="#15130f" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>Paid once.</b> It's a folder on your machine. There's no service I run for you, so there's nothing to bill each month.</span></li>
-      <li><span class="tick"><svg viewBox="0 0 12 12"><path d="M2 6.3l2.6 2.6L10 3.4" stroke="#15130f" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>No credits, no API keys, no account.</b> Any trade, any city, as many runs as you like.</span></li>
-      <li><span class="tick"><svg viewBox="0 0 12 12"><path d="M2 6.3l2.6 2.6L10 3.4" stroke="#15130f" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>Twelve months of updates.</b> Mac, Windows and Linux.</span></li>
-    </ul>
-    <a class="btn big" href="https://buy.stripe.com/14A9AUfywf1SbQBgSQgA801">Get Lead Hunter, $47 <span class="arr">→</span></a>
-    <p class="ladder" style="margin-top:14px">The download link arrives by email right after payment.</p>
-    <div class="guar">
-      <div class="seal"><span><b>14</b>DAYS<br>REFUND</span></div>
-      <div><h3>Run it on your own city first.</h3><p>Buy it, run one search, open the file. If it isn't what this page says it is, write to getleadhunter@gmail.com within 14 days and your $47 comes back. One email is all it takes.</p></div>
-    </div>
-   </div>
-   <div class="inside">
-    <h3>Inside the folder</h3>
-    <ol>
-     <li><span>The scraper</span><span>21 country profiles</span></li>
-     <li><span>The filter</span><span>chains, directories, dead domains</span></li>
-     <li><span>Lead Scorer</span><span>0 to 100, sorted</span></li>
-     <li><span>Prospect Teardown</span><span>up to 20 briefs</span></li>
-     <li><span>Control Skill</span><span>Claude Code and Codex</span></li>
-     <li><span>Master file per country</span><span>de-duplicated</span></li>
-     <li><span>Batch mode</span><span>trade by city, resumable</span></li>
-     <li><span>Scrub and re-verify</span><span>for lists you already have</span></li>
-     <li><span>The guide</span><span>for people who don't code</span></li>
-    </ol>
-   </div>
-  </div>
- </div>
-</section>
+<section class="final" data-sec="final cta"><div class="wrap">
+ <span class="kick">A trade and a city</span>
+ <h2>Stop staring at pins. Start with the ones that need you.</h2>
+ <a class="btn big" href="https://buy.stripe.com/14A9AUfywf1SbQBgSQgA801">Get Lead Hunter, $47 <span class="arr">→</span></a>
+ <p class="micro" style="margin-top:20px;color:var(--ink2)">$47 once · 14-day refund · runs inside Claude Code or Codex</p>
+</div></section>
 
-<section class="mid" data-sec="mid cta">
- <div class="wrap">
-  <h2>Emailing a list you haven't read is an expensive way to find out <em>it was junk.</em></h2>
-  <a class="btn big" href="https://buy.stripe.com/14A9AUfywf1SbQBgSQgA801">Get Lead Hunter, $47 <span class="arr">→</span></a>
- </div>
-</section>
-
-<section data-sec="faq">
- <div class="wrap narrow">
-  <h2 style="margin-bottom:34px">Before you buy</h2>
-  <details><summary>Won't plain Claude or ChatGPT do this for me?</summary><p>Ask a chat window for "barbers in Munich with bad websites" and you get a few names and some guesses. It can't work through hundreds of search results, open every contact page, check each email domain and write a spreadsheet from one sentence. The folder is the set of tools that does that work, plus the instructions that let your assistant drive them. And it only reports what it checked on the site itself.</p></details>
-  <details><summary>Do I need to know how to code?</summary><p>No. You open the folder in Claude Code or Codex and ask in plain language. The Control Skill picks the country profile, builds the command and runs it. The guide covers setup step by step, and a terminal is there if you prefer one.</p></details>
-  <details><summary>Do I need Claude Code or Codex? Is there an API key or a subscription?</summary><p>No API key, no subscription and no account with me. You pay once and run it on your own machine. Claude Code and Codex are separate products with their own plans, and with either one you simply ask for a city. Neither is required: the guide shows the terminal route, same file, same result.</p></details>
-  <details><summary>Is this a database of leads?</summary><p>No. Nothing is pre-collected. It searches fresh each time you run it, on the trade and city you ask for, so the list is yours and nobody else is emailing the same export.</p></details>
-  <details><summary>Will the emails be info@ addresses?</summary><p>You get the address the business publishes on its own contact page. For a small local business that's often the inbox the owner reads. It doesn't promise an owner's name, and it doesn't invent one. What it does check is that the domain can receive mail, and it drops the ones that can't.</p></details>
-  <details><summary>Does it send the emails?</summary><p>No. It builds the list and writes the briefs. You send, from your own tool, in your own words.</p></details>
-  <details><summary>Which countries are supported?</summary><p>Twenty countries have their own profile: Croatia, Slovenia, Germany, Austria, Czechia, Hungary, Poland, Italy, France, Spain, Netherlands, Belgium, United Kingdom, Ireland, United States, Sweden, Norway, Denmark, Finland and Iceland. Everywhere else runs in worldwide mode. Coverage varies: the profiles I use myself are the sharpest, and the rest leave more cleaning to you.</p></details>
-  <details><summary>Does it work on Windows?</summary><p>Yes. Mac, Windows and Linux, and it runs the same in Claude Code and Codex on all three.</p></details>
-  <details><summary>What happens when search engines change?</summary><p>The tool occasionally needs adjusting. That's what the 12 months of updates are for.</p></details>
-  <details><summary>Is this allowed?</summary><p>It collects contact details that businesses publish about themselves. How you use them is on you: follow the law where you send (GDPR, CAN-SPAM), keep it to genuine business outreach and always offer a way to opt out. Automated searching can conflict with a search engine's terms, so run it at a sensible pace.</p></details>
-  <details><summary>Why $47?</summary><p>Launch price for the first 100 installs. Then $67. I count the installs and change the price when it hits, so the page and the checkout always say the same number.</p></details>
-  <details><summary>How do refunds work?</summary><p>Fourteen days from purchase. Write to getleadhunter@gmail.com and you get your money back.</p></details>
- </div>
-</section>
-
-<section class="mid" data-sec="final cta">
- <div class="wrap">
-  <span class="kick">One sentence in</span>
-  <h2>A trade and a city. Back comes who to write to, <em><span class="mark">and what to say.</span></em></h2>
-  <a class="btn big" href="https://buy.stripe.com/14A9AUfywf1SbQBgSQgA801">Get Lead Hunter, $47 <span class="arr">→</span></a>
-  <p class="micro" style="margin-top:18px">$47 once · 14-day refund · runs inside Claude Code or Codex</p>
- </div>
-</section>
-
-<footer>
- <div class="wrap">
-  <div class="row"><b style="color:var(--ink)">Lead Hunter</b><span>$47 launch price · 14-day refund</span><a href="mailto:getleadhunter@gmail.com">getleadhunter@gmail.com</a></div>
-  <div class="row" style="margin-top:12px"><a href="#terms" data-lh-legal="terms">Terms of Service</a><a href="#privacy" data-lh-legal="privacy">Privacy Policy</a><a href="#refunds" data-lh-legal="refunds">Refund Policy</a><span>© 2026 Lead Hunter · Leon Ilišin · Payments by Stripe</span></div>
-  <p class="disc">Lead Hunter is an independent product. It is not affiliated with, endorsed by or sponsored by Google, Anthropic or OpenAI. Google Maps, Claude Code and Codex are named only to describe how people work today and where the tool runs. No result, reply rate or income is promised.</p>
- </div>
-</footer>
+<footer><div class="wrap">
+ <div class="row"><b style="color:var(--ink)">Lead Hunter</b><span>$47 launch price · 14-day refund</span><a href="mailto:getleadhunter@gmail.com">getleadhunter@gmail.com</a></div>
+ <div class="row" style="margin-top:12px"><a href="#terms" data-lh-legal="terms">Terms of Service</a><a href="#privacy" data-lh-legal="privacy">Privacy Policy</a><a href="#refunds" data-lh-legal="refunds">Refund Policy</a><span>© 2026 Lead Hunter · Leon Ilišin · Payments by Stripe</span></div>
+ <p class="disc">Lead Hunter is an independent product. It is not affiliated with, endorsed by or sponsored by Google, Anthropic or OpenAI. Google Maps, Claude Code and Codex are named only to describe how people work today and where the tool runs. No result, reply rate or income is promised.</p>
+</div></footer>
 
 <div class="sticky" data-sticky id="sticky"><div class="in"><p><b>Lead Hunter · $47</b><span>paid once · 14-day refund</span></p><a class="btn" href="https://buy.stripe.com/14A9AUfywf1SbQBgSQgA801">Get it <span class="arr">→</span></a></div></div>
-
+<script>
+(function(){
+ var P=[[14,22,'h',0],[31,15,'s'],[47,28,'h',1],[66,44,'d','chain'],[83,20,'s'],[22,52,'d','directory'],[39,61,'h',2],[57,70,'s'],[74,62,'h',3],[90,48,'d','dead domain'],[10,74,'s'],[52,46,'h',4],[28,36,'s'],[86,74,'s']];
+ var H=[["Breaks on a phone","Mobile-first redesign","€400 to €900"],["No HTTPS","Mobile-first redesign","€400 to €900"],["No website found","A new website","€600 to €1,200"],["Untouched since 2019","A design refresh","€400 to €900"],["No contact form","Contact or booking upgrade","€150 to €400"]];
+ var Q=["find dentists in Leeds","find barbers in Munich","find plumbers in Austin"];
+ var map=document.getElementById('map'),q=document.getElementById('q'),st=document.getElementById('st'),scan=document.getElementById('scan');
+ var r=[document.getElementById('r1'),document.getElementById('r2'),document.getElementById('r3')];
+ var pins=P.map(function(p){var e=document.createElement('span');e.className='pin';e.style.left=p[0]+'%';e.style.top=p[1]+'%';map.appendChild(e);
+   var t=document.createElement('span');t.className='tag'+(p[2]=='d'?' x':'')+(p[0]<25?' l':(p[0]>75?' r':''));t.style.left=p[0]+'%';t.style.top=p[1]+'%';t.textContent=p[2]=='h'?H[p[3]][0]:(p[2]=='d'?p[3]:'');map.appendChild(t);return{e:e,t:t,p:p}});
+ var T=[],qi=0;function at(ms,f){T.push(setTimeout(f,ms))}
+ function show(i){r[0].textContent=H[i][0];r[1].textContent=H[i][1];r[2].textContent=H[i][2];pins.forEach(function(x){if(x.p[2]=='h')x.t.classList.toggle('on',x.p[3]==i)})}
+ function fin(){pins.forEach(function(x){x.e.className='pin in '+({h:'hit',s:'skip',d:'drop'})[x.p[2]]});st.textContent='5 worth an email';show(0)}
+ function run(){T.forEach(clearTimeout);T=[];var text=Q[qi++%Q.length];q.textContent='';st.textContent='searching';scan.className='scan';
+  pins.forEach(function(x){x.e.className='pin';x.t.classList.remove('on')});
+  for(var i=0;i<=text.length;i++)(function(i){at(40*i,function(){q.textContent=text.slice(0,i)})})(i);
+  var t0=40*text.length+250;
+  pins.forEach(function(x,i){at(t0+i*70,function(){x.e.classList.add('in')})});
+  at(t0+1100,function(){st.textContent='opening each website';scan.className='scan go'});
+  pins.forEach(function(x){at(t0+1100+x.p[1]*17,function(){x.e.classList.add(({h:'hit',s:'skip',d:'drop'})[x.p[2]]);if(x.p[2]=='d'){x.t.classList.add('on');at(1400,function(){x.t.classList.remove('on')})}})});
+  at(t0+3000,function(){st.textContent='5 worth an email'});
+  for(var k=0;k<5;k++)(function(k){at(t0+3000+k*1700,function(){show(k)})})(k);
+  at(t0+3000+5*1700+600,run)}
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches)fin();else{fin();setTimeout(run,1800)}
+})();
+(function(){var s=document.getElementById('street'),c=document.getElementById('scap');
+ document.getElementById('tg').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;[].forEach.call(this.children,function(x){x.classList.toggle('on',x===b)});
+  var m=b.getAttribute('data-v')=='maps';s.classList.toggle('maps',m);c.textContent=m?'Five pins. Five names. Which one do you write to, and what do you say?':"Three of these are worth an email today. Two aren't. Now you know which.";
+  if(window.rybbit&&window.rybbit.event)window.rybbit.event('v2_toggle',{view:m?'maps':'leadhunter'})})})();
+(function(){var t=document.getElementById('tabs'),p=document.querySelectorAll('.panel');t.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var i=+b.getAttribute('data-t');[].forEach.call(t.children,function(x,j){x.classList.toggle('on',j==i)});[].forEach.call(p,function(x,j){x.classList.toggle('on',j==i)});
+  if(window.rybbit&&window.rybbit.event)window.rybbit.event('v2_persona',{persona:b.textContent})})})();
+</script>
 <script>
 /* sticky bar after the hero */
 (function(){var s=document.getElementById('sticky'),h=document.querySelector('.hero');function f(){var r=h.getBoundingClientRect();s.classList.toggle('on',r.bottom<80)}addEventListener('scroll',f,{passive:true});f()})();
