@@ -123,6 +123,37 @@ section{padding:clamp(64px,8.5vw,116px) 0}
 .notes div{font-size:15.5px;color:#c9c4b4}
 .notes b{color:#fffdf6;display:flex;gap:10px;align-items:center;font-size:17px;margin-bottom:4px}
 .notes b i{font-style:normal;width:24px;height:24px;border-radius:50%;background:var(--hot);color:#fff;font:700 12px "JetBrains Mono",monospace;display:grid;place-items:center;flex:none}
+
+.hb{list-style:none;margin-top:24px;display:grid;gap:10px;max-width:600px}
+.hb li{display:grid;grid-template-columns:22px 1fr;gap:11px;font-size:15.5px;color:var(--ink2);line-height:1.45}
+.hb b{color:var(--ink)}.hb i{width:20px;height:20px;border-radius:5px;background:var(--ink);color:var(--lime);display:grid;place-items:center;margin-top:2px}.hb svg{width:11px;height:11px}
+.cmp{margin-top:44px;border-radius:16px;overflow:hidden;border:2px solid #fffdf6;background:#fffdf6;color:var(--ink)}
+.cmph{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--ink);padding:10px 12px;border-bottom:2px solid #fffdf6}
+.cb,.ca{font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:700;padding:5px 10px;border-radius:7px;white-space:nowrap}
+.cb{background:#3a372f;color:#d8d3c2}.ca{background:var(--lime);color:var(--ink)}
+.cmpb{position:relative}
+.layer{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:1fr}
+.layer .cell{padding:20px 14px 18px;min-height:112px}
+.layer .cell .n{top:8px;left:auto;right:8px;border-color:transparent;width:22px;height:22px;font-size:11px}
+.layer .dim{font-weight:400;color:var(--ink3)}.layer .big{font-family:"Bricolage Grotesque",sans-serif;font-size:30px}
+.layer .q{font-family:"Bricolage Grotesque",sans-serif;font-size:34px;color:#b9b4a4;line-height:1}
+.layer.before{position:absolute;inset:0;background:#e3dfd0;clip-path:inset(0 calc(100% - var(--p)) 0 0)}
+.layer.before .cell{border-left-color:rgba(20,19,15,.18)}
+.bar2{position:absolute;top:0;bottom:0;left:var(--p);width:3px;margin-left:-1.5px;background:var(--hot);pointer-events:none}
+.bar2 span{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:38px;height:38px;border-radius:50%;background:var(--hot);color:#fff;display:grid;place-items:center;font:700 16px "JetBrains Mono",monospace;border:2px solid #fffdf6}
+.cmpb input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0;touch-action:pan-y}
+.tchips{display:flex;flex-wrap:wrap;gap:7px;margin-top:22px}
+.tchips span{font-family:"JetBrains Mono",monospace;font-size:13px;border:1.5px solid var(--ink);border-radius:8px;padding:6px 10px;background:var(--card)}
+.tchips span:nth-child(5n+1){background:var(--lime)}.tchips span:nth-child(7n+3){background:var(--ink);color:var(--bg)}
+.tchips.c{margin-top:12px}.tchips.c span{background:transparent!important;color:var(--ink2)!important;border-color:var(--line);font-size:12px}
+.costs{border-top:2px solid var(--ink)}
+.cr{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:15px 0;border-bottom:1px solid var(--line);font-weight:600;font-size:17px}
+.cr small{display:block;font-weight:400;font-size:13.5px;color:var(--ink3)}
+.cr b{font-family:"Bricolage Grotesque",sans-serif;font-size:22px;letter-spacing:-.02em;white-space:nowrap;text-align:right}
+.cr b i{font-style:normal;font-family:"JetBrains Mono",monospace;font-size:11.5px;font-weight:500;color:var(--ink3);letter-spacing:0}
+.cr.me{background:var(--lime);border:2px solid var(--ink);border-radius:12px;padding:16px;margin-top:12px;box-shadow:5px 5px 0 var(--ink)}
+.cr.me small,.cr.me b i{color:var(--ink)}.cr.me b{font-size:30px}
+@media(max-width:940px){.cmph .micro{display:none}.layer{grid-template-columns:repeat(2,1fr)}.layer .cell{min-height:104px}}
 /* row to email */
 .flow{display:grid;grid-template-columns:1fr 54px 1fr;gap:0;align-items:stretch;margin-top:44px}
 .paper{background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:22px;font-size:15.5px}
@@ -219,7 +250,7 @@ details[open] summary:after{content:"\2212"}
 details p{color:var(--ink2);padding:0 34px 24px 0;max-width:700px}
 /* final */
 .final{text-align:center;position:relative;overflow:hidden;background:var(--lime);border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
-.final h2{margin:14px auto 30px}.final .kick{justify-content:center;color:var(--ink2)}
+.final h2{margin:14px auto 18px}.final .kick{justify-content:center;color:var(--ink2)}
 .final .btn{box-shadow:5px 5px 0 var(--hot)}
 footer{padding:34px 0 30px;font-size:13.5px;color:var(--ink3)}
 footer .row{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}footer a{text-decoration:underline;text-underline-offset:3px}
@@ -271,7 +302,12 @@ fbq('track','ViewContent',{content_name:'Lead Hunter',content_ids:['leadhunter']
   <h1>Google Maps shows you every local business. <span class="hl">Lead Hunter shows you which ones need you.</span></h1>
   <p class="lead">Lead Hunter is a tool you run on your own computer. Type a trade and a city. It opens every business's website, keeps the ones with something broken and a checked email, and gives you a spreadsheet: <b>the fault, what to sell, the price.</b></p>
   <div class="cta"><a class="btn big" href="https://buy.stripe.com/14A9AUfywf1SbQBgSQgA801">Get Lead Hunter, $47 <span class="arr">→</span></a><a class="link" href="#row">See a real row</a></div>
-  <div class="under"><span><svg viewBox="0 0 12 12"><path d="M2 6.3l2.6 2.6L10 3.4" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Paid once, no subscription</span><span><svg viewBox="0 0 12 12"><path d="M2 6.3l2.6 2.6L10 3.4" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>14-day refund</span><span><svg viewBox="0 0 12 12"><path d="M2 6.3l2.6 2.6L10 3.4" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Runs inside Claude Code or Codex</span></div>
+  <ul class="hb">
+   <li><i><svg viewBox="0 0 12 12"><path d="M2 6.3l2.6 2.6L10 3.4" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span><b>It works on your city, or you get your $47 back.</b> Fourteen days, one email.</span></li>
+   <li><i><svg viewBox="0 0 12 12"><path d="M2 6.3l2.6 2.6L10 3.4" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span><b>Every row comes with a reason to write.</b> The fault is read off their own website.</span></li>
+   <li><i><svg viewBox="0 0 12 12"><path d="M2 6.3l2.6 2.6L10 3.4" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span><b>Pay once, run it on any trade in any city.</b> No subscription, no credits, no API keys.</span></li>
+  </ul>
+  <p class="micro" style="margin-top:16px">Runs inside Claude Code or Codex · Mac, Windows, Linux</p>
  </div>
  <div>
   <div class="mapw" aria-label="How one run works">
@@ -297,7 +333,23 @@ fbq('track','ViewContent',{content_name:'Lead Hunter',content_ids:['leadhunter']
  <div><b>14-day refund</b>One email, money back</div>
 </div></section>
 
-<section data-sec="same street"><div class="wrap">
+<section data-sec="problem"><div class="wrap">
+ <span class="kick">The part nobody pays you for</span>
+ <h2>Building the list eats the morning. The selling waits.</h2>
+ <div class="two">
+  <div class="pic"><img src="img/desk.jpg" alt="A desk covered in browser tabs, notes and a map full of identical pins" width="1400" height="1045" loading="lazy"></div>
+  <div>
+   <ul class="pains">
+    <li><i>1</i><div><b>You copy it out by hand.</b><span>Map, spreadsheet, contact page, because the email is never on the front. Repeat two hundred times.</span></div></li>
+    <li><i>2</i><div><b>Half of it is junk.</b><span>Directories. Chains with a head office. Addresses at domains that died years ago.</span></div></li>
+    <li><i>3</i><div><b>The rows that survive say nothing.</b><span>A name and a phone number. No idea what's wrong with their site, so no idea what to write.</span></div></li>
+   </ul>
+   <div class="quote">"2-3 days to have a list of 100 quality leads"<small>a web agency owner on r/Entrepreneur, describing doing it by hand</small></div>
+  </div>
+ </div>
+</div></section>
+
+<section data-sec="same street" style="padding-top:0"><div class="wrap">
  <span class="kick">Same street, two ways to see it</span>
  <h2>A map gives you pins. <span class="hot">You need reasons.</span></h2>
  <p class="lead">On a map every business looks the same. Lead Hunter opens each website and comes back with the one thing a pin can't tell you: what's wrong with it, and whether it's worth your email.</p>
@@ -315,36 +367,34 @@ fbq('track','ViewContent',{content_name:'Lead Hunter',content_ids:['leadhunter']
  <p class="cap">Illustration.<span class="swipe"> Swipe sideways to see the whole street.</span></p>
 </div></section>
 
-<section data-sec="problem" style="padding-top:0"><div class="wrap">
- <span class="kick">The part nobody pays you for</span>
- <h2>Building the list eats the morning. The selling waits.</h2>
- <div class="two">
-  <div class="pic"><img src="img/desk.jpg" alt="A desk covered in browser tabs, notes and a map full of identical pins" width="1400" height="1045" loading="lazy"></div>
-  <div>
-   <ul class="pains">
-    <li><i>1</i><div><b>You copy it out by hand.</b><span>Map, spreadsheet, contact page, because the email is never on the front. Repeat two hundred times.</span></div></li>
-    <li><i>2</i><div><b>Half of it is junk.</b><span>Directories. Chains with a head office. Addresses at domains that died years ago.</span></div></li>
-    <li><i>3</i><div><b>The rows that survive say nothing.</b><span>A name and a phone number. No idea what's wrong with their site, so no idea what to write.</span></div></li>
-   </ul>
-   <div class="quote">"2-3 days to have a list of 100 quality leads"<small>a web agency owner on r/Entrepreneur, describing doing it by hand</small></div>
-  </div>
- </div>
-</div></section>
-
 <section class="dark" id="row" data-sec="one row"><div class="wrap">
  <span class="kick">One real row</span>
- <h2>Six cells. Everything you need to write the email.</h2>
- <p class="lead">This is a row from a real run on 27 August. Only the name and the contact details are removed.</p>
- <div class="sheet"><div class="bar"><i></i><i></i><i></i>hair-salon-osijek_scored.xlsx · row 1</div>
-  <div class="cells">
-   <div class="cell"><span class="n">1</span><small>Business</small><div>Hair salon, Osijek<br><span style="font-weight:400;color:var(--ink3)">name withheld</span></div></div>
-   <div class="cell"><span class="n">2</span><small>Email</small><div>on file ✓<br><span style="font-weight:400;color:var(--ink3)">domain accepts mail</span></div></div>
-   <div class="cell c3"><span class="n">3</span><small>What's wrong</small><div>Not mobile friendly · © 2022 · no contact form</div></div>
-   <div class="cell c4"><span class="n">4</span><small>What to sell</small><div>A mobile-first redesign</div></div>
-   <div class="cell c5"><span class="n">5</span><small>What to charge</small><div>€400 to €900</div></div>
-   <div class="cell"><span class="n">6</span><small>Score</small><div style="font-size:26px;font-family:'Bricolage Grotesque',sans-serif">94</div></div>
+ <h2>Same business. Two very different rows.</h2>
+ <p class="lead">A scraper hands you a name and a link. Lead Hunter opens the link and fills in the three cells that were missing.</p>
+ <div class="cmp" id="cmp" style="--p:38%">
+  <div class="cmph"><span class="cb">Before · a scraper export</span><span class="micro" style="color:#a8a394">drag the handle</span><span class="ca">After · Lead Hunter</span></div>
+  <div class="cmpb">
+   <div class="layer after">
+    <div class="cell"><span class="n">1</span><small>Business</small><div>Hair salon, Osijek<br><span class="dim">name withheld</span></div></div>
+    <div class="cell"><span class="n">2</span><small>Email</small><div>on file ✓<br><span class="dim">domain accepts mail</span></div></div>
+    <div class="cell c3"><span class="n">3</span><small>What's wrong</small><div>Not mobile friendly · © 2022 · no contact form</div></div>
+    <div class="cell c4"><span class="n">4</span><small>What to sell</small><div>A mobile-first redesign</div></div>
+    <div class="cell c4"><span class="n">5</span><small>What to charge</small><div>€400 to €900</div></div>
+    <div class="cell"><span class="n">6</span><small>Score</small><div class="big">94</div></div>
+   </div>
+   <div class="layer before" aria-hidden="true">
+    <div class="cell"><small>Name</small><div>Hair salon, Osijek</div></div>
+    <div class="cell"><small>Email</small><div class="dim">empty, or info@</div></div>
+    <div class="cell"><small>Website</small><div>a link<br><span class="dim">nobody opened it</span></div></div>
+    <div class="cell"><small>What to sell</small><div class="q">?</div></div>
+    <div class="cell"><small>What to charge</small><div class="q">?</div></div>
+    <div class="cell"><small>Who to write to first</small><div class="q">?</div></div>
+   </div>
+   <div class="bar2"><span>‹›</span></div>
+   <input type="range" min="0" max="100" value="38" aria-label="Compare a scraper export row with a Lead Hunter row" id="cmpr">
   </div>
  </div>
+ <p class="micro" style="margin-top:12px;color:#a8a394">After: a real row from a run on 27 August, name and contact details removed. Before: what a typical export row holds, shown for comparison.</p>
  <div class="notes">
   <div><b><i>1</i>A real local business</b>Not a chain, not a directory, not a portal. Those were thrown out before this row was written.</div>
   <div><b><i>2</i>An address that can receive mail</b>Taken from the business's own contact page, then the domain is checked. Dead domains are dropped.</div>
@@ -386,6 +436,19 @@ fbq('track','ViewContent',{content_name:'Lead Hunter',content_ids:['leadhunter']
  <p class="lead" style="font-size:16px">It also notes a free gmail address and a missing phone number. And a business whose site is already modern gets marked skip, so you don't waste an email on it.</p>
 </div></section>
 
+<section data-sec="any trade" style="padding-top:0"><div class="wrap">
+ <span class="kick">Any trade, any city</span>
+ <h2>Barbers in Munich. Dentists in Leeds. Roofers in Austin.</h2>
+ <div class="two" style="align-items:start">
+  <div>
+   <p class="lead" style="margin-top:0">Type it the way you'd say it. For these 28 trades the tool already knows the word locals search for in each country, so "barber" becomes "friseur" in Germany without you thinking about it. Any other trade works too: type it in the local language.</p>
+   <div class="tchips"><span>plumber</span><span>electrician</span><span>barber</span><span>hairdresser</span><span>dentist</span><span>physiotherapist</span><span>lawyer</span><span>architect</span><span>veterinarian</span><span>beauty salon</span><span>nail salon</span><span>massage</span><span>gym</span><span>tiler</span><span>painter</span><span>carpenter</span><span>roofer</span><span>gardener</span><span>locksmith</span><span>photographer</span><span>florist</span><span>restaurant</span><span>cafe</span><span>bakery</span><span>car repair</span><span>real estate</span><span>cleaning</span><span>tattoo</span></div>
+   <p class="micro" style="margin-top:22px;letter-spacing:.1em;text-transform:uppercase">20 countries with their own profile, plus worldwide mode</p>
+   <div class="tchips c"><span>Croatia</span><span>Slovenia</span><span>Germany</span><span>Austria</span><span>Czechia</span><span>Hungary</span><span>Poland</span><span>Italy</span><span>France</span><span>Spain</span><span>Netherlands</span><span>Belgium</span><span>United Kingdom</span><span>Ireland</span><span>United States</span><span>Sweden</span><span>Norway</span><span>Denmark</span><span>Finland</span><span>Iceland</span></div>
+  </div>
+  <div class="pic" style="box-shadow:9px 9px 0 var(--lime)"><img src="img/trades.jpg" alt="Icons for local trades: barber, dentist, plumber, painter, bakery, cafe, florist, car repair, locksmith, gym, photographer" width="1200" height="843" loading="lazy"></div>
+ </div>
+</div></section>
 <section data-sec="discard" style="background:var(--bg2)"><div class="wrap">
  <span class="kick">What never reaches your file</span>
  <h2>Every lead tool sells you what it found. This one is built on what it throws away.</h2>
@@ -423,14 +486,25 @@ fbq('track','ViewContent',{content_name:'Lead Hunter',content_ids:['leadhunter']
  <div class="runs">Then keep going: <span class="chip">score that list</span><span class="chip">teardown of the top 20</span><span class="chip">now do dentists in Leeds</span></div>
 </div></section>
 
-<section class="founder" data-sec="founder"><div class="wrap"><div class="box">
- <div class="av">LI</div>
- <div><span class="kick">Why this exists</span><h2 style="margin-top:12px">I bought the other ones first.</h2>
- <p>I kept paying for scrapers. Every one handed me the same file: directories in it, portals in it, dead addresses in it, and no way to tell which row was worth an email.</p>
- <p>So I wrote the thing I'd actually asked for. It throws out the junk before I see it, scores what's left, and tells me what to say to the first twenty. If it doesn't do that for you, take the refund.</p>
- <p class="sig">Leon Ilišin · built it for my own outreach</p></div>
-</div></div></section>
-
+<section data-sec="cost" style="padding-top:0"><div class="wrap">
+ <span class="kick">What the list costs you elsewhere</span>
+ <h2>The monthly tools bill you every month. <span class="hot">This one bills you once.</span></h2>
+ <div class="two" style="align-items:center">
+  <div class="pic"><img src="img/bills.jpg" alt="A pile of monthly bills next to one single receipt" width="1400" height="781" loading="lazy"></div>
+  <div>
+   <div class="costs">
+    <div class="cr"><span>PhantomBuster <small>Start plan</small></span><b>$69 <i>every month</i></b></div>
+    <div class="cr"><span>Scrap.io <small>Basic plan</small></span><b>$59 <i>every month</i></b></div>
+    <div class="cr"><span>Apollo <small>Basic, per user</small></span><b>$49 <i>every month</i></b></div>
+    <div class="cr"><span>Hunter <small>Starter plan</small></span><b>$49 <i>every month</i></b></div>
+    <div class="cr"><span>Doing it by hand <small>map, spreadsheet, contact page, repeat</small></span><b>your mornings</b></div>
+    <div class="cr me"><span>Lead Hunter <small>any trade, any city, as often as you like</small></span><b>$47 <i>once</i></b></div>
+   </div>
+   <p class="micro" style="margin-top:14px;line-height:1.6">Entry plan prices as listed on each company's own pricing page on 9 December 2026, billed monthly. They are different tools that do different jobs. The comparison is the bill: theirs comes back every month.</p>
+   <div class="cta"><a class="btn" href="https://buy.stripe.com/14A9AUfywf1SbQBgSQgA801">Get Lead Hunter, $47 <span class="arr">→</span></a></div>
+  </div>
+ </div>
+</div></section>
 <section class="dark offer" id="offer" data-sec="offer"><div class="wrap">
  <span class="kick">The offer</span>
  <h2>One folder. One payment. Every city you'll ever pitch.</h2>
@@ -466,6 +540,14 @@ fbq('track','ViewContent',{content_name:'Lead Hunter',content_ids:['leadhunter']
  </div>
 </div></section>
 
+<section class="founder" data-sec="founder"><div class="wrap"><div class="box">
+ <div class="av">LI</div>
+ <div><span class="kick">Why this exists</span><h2 style="margin-top:12px">I bought the other ones first.</h2>
+ <p>I kept paying for scrapers. Every one handed me the same file: directories in it, portals in it, dead addresses in it, and no way to tell which row was worth an email.</p>
+ <p>So I wrote the thing I'd actually asked for. It throws out the junk before I see it, scores what's left, and tells me what to say to the first twenty. If it doesn't do that for you, take the refund.</p>
+ <p class="sig">Leon Ilišin · built it for my own outreach</p></div>
+</div></div></section>
+
 <section data-sec="limits"><div class="wrap">
  <span class="kick">Read this before you pay</span>
  <h2>Five things it won't do.</h2>
@@ -479,7 +561,7 @@ fbq('track','ViewContent',{content_name:'Lead Hunter',content_ids:['leadhunter']
 </div></section>
 
 <section data-sec="faq" style="padding-top:0"><div class="wrap narrow">
- <span class="kick">Questions</span><h2 style="margin-bottom:34px">Before you buy</h2>
+ <span class="kick">Hard questions</span><h2 style="margin-bottom:34px">Ask before you pay.</h2>
  <details><summary>Is this a Google Maps scraper?</summary><p>No. It doesn't pull pins from a map. It searches the web for the trade and city you ask for, goes to each business's own website, and reads it. That's why it can tell you what's wrong with the site, which a map listing never could.</p></details>
  <details><summary>Won't plain Claude or ChatGPT do this for me?</summary><p>Ask a chat window for "barbers in Munich with bad websites" and you get a few names and some guesses. It can't work through hundreds of search results, open every contact page, check each email domain and write a spreadsheet from one sentence. The folder is the set of tools that does that work, plus the instructions that let your assistant drive them.</p></details>
  <details><summary>Do I need to know how to code?</summary><p>No. You open the folder in Claude Code or Codex and ask in plain language. The guide covers setup step by step, and a terminal is there if you prefer one.</p></details>
@@ -493,8 +575,9 @@ fbq('track','ViewContent',{content_name:'Lead Hunter',content_ids:['leadhunter']
 </div></section>
 
 <section class="final" data-sec="final cta"><div class="wrap">
- <span class="kick">A trade and a city</span>
- <h2>Stop staring at pins. Start with the ones that need you.</h2>
+ <span class="kick">Tonight</span>
+ <h2>One trade. Your own city. See who needs you.</h2>
+ <p class="lead" style="margin:0 auto 28px;color:var(--ink)">Run one search and open the file. If it isn't what this page says it is, your $47 comes back.</p>
  <a class="btn big" href="https://buy.stripe.com/14A9AUfywf1SbQBgSQgA801">Get Lead Hunter, $47 <span class="arr">→</span></a>
  <p class="micro" style="margin-top:20px;color:var(--ink2)">$47 once · 14-day refund · runs inside Claude Code or Codex</p>
 </div></section>
@@ -530,6 +613,7 @@ fbq('track','ViewContent',{content_name:'Lead Hunter',content_ids:['leadhunter']
   at(t0+3000+5*1700+600,run)}
  if(matchMedia('(prefers-reduced-motion:reduce)').matches)fin();else{fin();setTimeout(run,1800)}
 })();
+(function(){var c=document.getElementById('cmp'),r=document.getElementById('cmpr'),used=0;r.addEventListener('input',function(){c.style.setProperty('--p',r.value+'%');if(!used){used=1;if(window.rybbit&&window.rybbit.event)window.rybbit.event('v2_compare',{})}})})();
 (function(){var s=document.getElementById('street'),c=document.getElementById('scap');
  document.getElementById('tg').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;[].forEach.call(this.children,function(x){x.classList.toggle('on',x===b)});
   var m=b.getAttribute('data-v')=='maps';s.classList.toggle('maps',m);c.textContent=m?'Five pins. Five names. Which one do you write to, and what do you say?':"Three of these are worth an email today. Two aren't. Now you know which.";
