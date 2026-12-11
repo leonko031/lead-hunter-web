@@ -88,14 +88,30 @@ src="https://www.facebook.com/tr?id=1598676908587208&ev=PageView&noscript=1"
   <p class="kicker">Payment received</p>
   <h1>It is yours. Download the folder and run your first city.</h1>
   <p>The same link is in your inbox, so you can come back to it later. If it is not there in a few minutes, look in spam, then write to us.</p>
-  <a class="btn" data-rybbit-event="download_click" href="https://leadhunter-delivery.fly.dev/d/RGtS4Uezidpq-DHqXc5iRSCvIZ6cvYFv">Download Lead Hunter</a>
+  <a class="btn" id="dl" data-rybbit-event="download_click" href="#" aria-disabled="true" style="opacity:.55;pointer-events:none">Preparing your download…</a>
+  <p id="dlnote" style="display:none;margin-top:12px">Your download link is in your inbox. It arrives within a few minutes of payment.</p>
   <div class="steps">
     <p><b>1.</b> Unzip the folder anywhere on your computer.</p>
-    <p><b>2.</b> Open it in Claude Code or Codex.</p>
+    <p><b>2.</b> Open it in Claude Code or Codex, or follow the terminal steps in the guide.</p>
     <p><b>3.</b> Type the trade and the city you want, in plain words. The guide inside has the exact first line if you would rather copy it.</p>
   </div>
   <p class="foot">Questions or trouble running it: <a href="mailto:getleadhunter@gmail.com">getleadhunter@gmail.com</a>. Fourteen days to change your mind.</p>
   <p class="foot" style="margin-top:14px"><a href="#terms" data-lh-legal="terms" style="color:#9a9aa3">Terms</a> &nbsp;·&nbsp; <a href="#privacy" data-lh-legal="privacy" style="color:#9a9aa3">Privacy</a> &nbsp;·&nbsp; <a href="#refunds" data-lh-legal="refunds" style="color:#9a9aa3">Refunds</a></p>
 </div>
+<script>
+/* the download link is never in this page: the server hands it out only for a paid Checkout Session */
+(function(){
+  var a=document.getElementById('dl'),note=document.getElementById('dlnote');
+  var sid=new URLSearchParams(location.search).get('session_id')||'';
+  function fail(){a.style.display='none';note.style.display='block'}
+  if(!/^cs_(live|test)_[A-Za-z0-9]+$/.test(sid))return fail();
+  var tries=0;
+  (function go(){fetch('https://leadhunter-delivery.fly.dev/download-link?session_id='+encodeURIComponent(sid),{cache:'no-store'})
+    .then(function(r){return r.json()}).then(function(d){
+      if(d&&d.url){a.href=d.url;a.textContent='Download Lead Hunter';a.removeAttribute('aria-disabled');a.style.opacity='';a.style.pointerEvents=''}
+      else if(++tries<4){setTimeout(go,2500)} else fail()})
+    .catch(function(){if(++tries<4){setTimeout(go,2500)} else fail()})})();
+})();
+</script>
 </body>
 </html>
