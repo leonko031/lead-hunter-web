@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>document.documentElement.classList.add("js");setTimeout(function(){if(!window.__rv)document.documentElement.classList.remove("js")},3000)</script>
 <meta charset="utf-8">
 <title>Lead Hunter · a lead-finding skill for Claude Code and Codex</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -28,14 +29,15 @@ a{color:inherit}img{max-width:100%;height:auto;display:block}
 .kick{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);font-weight:500;display:flex;align-items:center;gap:10px}
 .kick:before{content:"";width:9px;height:9px;border-radius:50% 50% 50% 0;background:var(--hot);transform:rotate(-45deg)}
 h1,h2,h3{font-family:"Bricolage Grotesque",Inter,system-ui,sans-serif;font-weight:800;letter-spacing:-.035em;line-height:1}
-h1{font-size:clamp(36px,4.9vw,62px);line-height:1.02}
+h1{font-size:clamp(36px,4.6vw,58px);line-height:1.02}
 h2{font-size:clamp(31px,4.6vw,56px);margin-top:14px;max-width:900px}
 .hot{color:var(--hot)}
 .hl{background:var(--lime);padding:0 .12em;border-radius:.12em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .lead{font-size:clamp(17px,1.6vw,20px);color:var(--ink2);max-width:660px;margin-top:20px}
-section{padding:clamp(64px,8.5vw,116px) 0}
+section{padding:clamp(56px,7vw,96px) 0}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--ink);color:var(--lime);text-decoration:none;font-weight:700;font-size:17px;padding:17px 28px;border-radius:14px;border:2px solid var(--ink);box-shadow:5px 5px 0 var(--hot);transition:transform .12s,box-shadow .12s}
 .btn:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--hot)}
+.btn:active{transform:translate(3px,3px);box-shadow:none}
 .btn .arr{transition:transform .15s}.btn:hover .arr{transform:translateX(3px)}
 .btn.big{font-size:19px;padding:20px 34px}
 .btn.lime{background:var(--lime);color:var(--ink);box-shadow:5px 5px 0 rgba(255,255,255,.25)}
@@ -47,7 +49,7 @@ section{padding:clamp(64px,8.5vw,116px) 0}
 .top .micro{margin-left:auto}
 /* hero */
 .hero{padding-top:clamp(16px,3vw,36px)}
-.hero .grid{display:grid;grid-template-columns:1.08fr .92fr;gap:clamp(26px,4vw,56px);align-items:center}
+.hero .grid{display:grid;grid-template-columns:1.12fr .88fr;gap:clamp(26px,4vw,56px);align-items:center}
 .pill{display:inline-flex;align-items:center;gap:9px;background:var(--ink);color:var(--bg);border-radius:8px;padding:7px 12px;font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:20px}
 .pill b{width:7px;height:7px;border-radius:50%;background:var(--lime)}
 .pill .pi{width:20px;height:20px;border-radius:6px;background:var(--lime);display:grid;place-items:center;flex:none}
@@ -95,7 +97,7 @@ section{padding:clamp(64px,8.5vw,116px) 0}
 .srcend{margin-top:26px;background:var(--lime);border:2px solid var(--ink);border-radius:16px;padding:20px 24px;font-size:18.5px;line-height:1.45;box-shadow:5px 5px 0 var(--ink)}
 .srcend span{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:22px;display:block;margin-bottom:4px}
 @media(max-width:940px){.srcs{grid-template-columns:1fr 1fr}}
-@media(max-width:600px){.srct{flex-wrap:nowrap}.srcs{grid-template-columns:1fr;gap:12px}.give{grid-template-columns:1fr 1fr}.give div:first-child{grid-column:1/-1}.srcend{font-size:16.5px}}
+@media(max-width:600px){.srct{gap:5px;padding:10px 12px}.srct span{font-size:10.5px;padding:4px 8px}.srcs{grid-template-columns:1fr;gap:12px}.give{grid-template-columns:1fr 1fr}.give div:first-child{grid-column:1/-1}.srcend{font-size:16.5px}}
 /* hero sub + reframe */
 .hero .sub{font-size:20px;line-height:1.5;font-weight:500;color:var(--ink2);margin:20px 0 4px;max-width:570px}.hero .sub b{color:var(--ink);font-weight:700}
 .hero .lead{font-size:17px}
@@ -130,6 +132,7 @@ section{padding:clamp(64px,8.5vw,116px) 0}
 .scap{padding:14px 18px;border-top:2px solid var(--ink);font-size:15.5px;font-weight:600;min-height:54px}
 /* problem */
 .two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(26px,5vw,64px);align-items:center;margin-top:44px}
+.mathg{margin-top:0;align-items:center}.mathg .pic{margin-top:28px}
 .pic{border:2px solid var(--ink);border-radius:20px;overflow:hidden;box-shadow:9px 9px 0 var(--hot);background:var(--card)}
 .pains{list-style:none;display:grid;gap:20px}
 .pains li{display:grid;grid-template-columns:44px 1fr;gap:14px}
@@ -162,9 +165,14 @@ section{padding:clamp(64px,8.5vw,116px) 0}
 .cmph{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--ink);padding:10px 12px;border-bottom:2px solid #fffdf6}
 .cb,.ca{font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:700;padding:5px 10px;border-radius:7px;white-space:nowrap}
 .cb{background:#3a372f;color:#d8d3c2}.ca{background:var(--lime);color:var(--ink)}
+.cmph button{border:2px solid transparent;cursor:pointer;line-height:1.4}.cmph button:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+@property --p{syntax:"<percentage>";inherits:true;initial-value:33.34%}
+.cmp{transition:--p 1.1s cubic-bezier(.65,0,.35,1)}.cmp.drag{transition:none}
+@media(max-width:600px){.cmpb .bar2,.cmpb input{display:none}.cmph .lg{display:none}.cmph{padding:9px 10px}.cmph button{font-size:11.5px;padding:6px 12px}.cmp[data-s="b"] .cb,.cmp[data-s="a"] .ca{border-color:#fffdf6}.cmp[data-s="a"] .cb{opacity:.6}}
 .cmpb{position:relative}
 .layer{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:1fr}
 .layer .cell{padding:20px 14px 18px;min-height:112px}
+@media(min-width:601px){.layer .cell{padding-left:24px}}
 .layer .cell .n{top:8px;left:auto;right:8px;border-color:transparent;width:22px;height:22px;font-size:11px}
 .layer .dim{font-weight:400;color:var(--ink3)}.layer .big{font-family:"Bricolage Grotesque",sans-serif;font-size:30px}
 .layer .q{font-family:"Bricolage Grotesque",sans-serif;font-size:34px;color:#b9b4a4;line-height:1}
@@ -237,13 +245,14 @@ section{padding:clamp(64px,8.5vw,116px) 0}
 .step i{font-style:normal;font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--hot);font-weight:700;letter-spacing:.1em}
 .step h3{font-size:25px;letter-spacing:-.02em;margin-top:6px;line-height:1.1}.step p{color:var(--ink2);font-size:15.5px;margin-top:8px}
 .term{margin-top:30px;background:var(--ink);border-radius:16px;padding:18px 20px 22px;color:#e9e6d8;font-family:"JetBrains Mono",monospace;font-size:13.5px;line-height:1.95;overflow-x:auto;box-shadow:9px 9px 0 var(--lime)}
-.term .d{color:#958f7e}
+.term .d{color:#958f7e}.term>div{padding-left:1.25em;text-indent:-1.25em}.term>.tt{padding-left:0;text-indent:0}
 .term .tt{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#958f7e;border-bottom:1px solid rgba(255,255,255,.14);padding-bottom:8px;margin-bottom:8px}.term .l{color:var(--lime);font-weight:700}
 .runs{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14.5px;color:var(--ink2)}
 .chip{font-family:"JetBrains Mono",monospace;font-size:12.5px;border:1.5px solid var(--ink);border-radius:8px;padding:5px 10px;background:var(--card);color:var(--ink)}
 /* founder */
 .founder{background:var(--bg2)}
-.founder .box{display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:start;max-width:900px}
+.founder .box{display:grid;grid-template-columns:auto 1fr;grid-template-areas:"me fh" "me tx";column-gap:clamp(26px,4vw,48px);align-items:start;max-width:980px}
+.founder .me{grid-area:me}.founder .fh{grid-area:fh}.founder .ftx{grid-area:tx}.founder .ftx p:first-child{margin-top:16px}
 .av{width:74px;height:74px;border-radius:50%;background:var(--ink);color:var(--lime);display:grid;place-items:center;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:28px}
 .founder p{font-size:clamp(18px,2vw,22px);line-height:1.5;margin-top:14px}.founder h2{margin-top:0}
 .sig{font-family:"JetBrains Mono",monospace;font-size:13px!important;color:var(--ink2)}
@@ -279,6 +288,9 @@ summary{list-style:none;cursor:pointer;display:flex;justify-content:space-betwee
 summary::-webkit-details-marker{display:none}
 summary:after{content:"+";font-family:"JetBrains Mono",monospace;font-weight:400;font-size:22px;color:var(--hot)}
 details[open] summary:after{content:"\2212"}
+details[open]>p{animation:fdin .35s ease}@keyframes fdin{from{opacity:0;transform:translateY(-6px)}}
+.faqg{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:clamp(30px,6vw,80px);align-items:start}.faqh{position:sticky;top:32px}.faqh .lead{font-size:16.5px}.faqh .lead a{text-decoration-color:var(--hot);text-underline-offset:3px}
+@media(max-width:940px){.faqg{grid-template-columns:1fr;gap:28px}.faqh{position:static}}
 details p{color:var(--ink2);padding:0 34px 24px 0;max-width:700px}
 /* final */
 .final{text-align:center;position:relative;overflow:hidden;background:var(--lime);border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
@@ -311,11 +323,13 @@ footer .row{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}footer 
  .notes,.faults{grid-template-columns:1fr}
  .rowcard{grid-template-columns:1fr 1fr}.rowcard div:first-child{grid-column:1/-1}
  .fun .st.w2,.fun .st.w3,.fun .st.w4{margin:0}
- .founder .box,.guar{grid-template-columns:1fr}
+ .guar{grid-template-columns:1fr}
  .sticky .btn{width:auto}.mapw,.street{box-shadow:6px 6px 0 var(--ink)}
 }
 @media(max-width:400px){h1{font-size:9.1vw}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.js .rv{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}.js .rv.in{opacity:1;transform:none}
+.js .term.rv>div{opacity:0;transition:opacity .35s ease}.js .term.rv.in>div{opacity:1}.js .term.in>div:nth-child(2){transition-delay:.25s}.js .term.in>div:nth-child(3){transition-delay:.7s}.js .term.in>div:nth-child(4){transition-delay:1.1s}.js .term.in>div:nth-child(5){transition-delay:1.5s}.js .term.in>div:nth-child(6){transition-delay:1.9s}.js .term.in>div:nth-child(7){transition-delay:2.4s}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .rv,.js .term.rv>div{opacity:1!important;transform:none!important}}
 /* sources table */
 .stab{margin-top:34px;border:2px solid var(--ink);border-radius:18px;overflow:hidden;background:var(--card);box-shadow:7px 7px 0 var(--ink)}
 .sr{display:grid;grid-template-columns:1.05fr 1.2fr 1.6fr;gap:18px;padding:15px 22px;border-top:1px solid var(--line);font-size:15.5px;align-items:center}
@@ -325,7 +339,6 @@ footer .row{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}footer 
 .sr.hd{background:var(--ink);color:#d8d5c8;padding:11px 22px}.sr.hd b,.sr.hd span{font:500 11px "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:#d8d5c8}
 .sr.me{background:var(--lime);border-top:2px solid var(--ink)}.sr.me span{color:var(--ink);font-weight:600}
 /* founder photo */
-.founder .me{width:150px;height:150px;border-radius:50%;object-fit:cover;border:3px solid var(--ink);box-shadow:6px 6px 0 var(--lime)}
 .founder h2{margin-top:10px}
 .works{margin-top:26px;font-size:16.5px;color:var(--ink2);max-width:760px}.works b{color:var(--ink)}
 /* offer kit */
@@ -363,11 +376,11 @@ footer .row{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}footer 
  .notes{grid-template-columns:1fr!important;gap:12px!important;margin-top:26px}.notes div{font-size:14.5px;line-height:1.45;padding-left:32px;position:relative}.notes b{display:inline;font-size:15.5px;margin:0}.notes b:after{content:". "}.notes b i{position:absolute;left:0;top:1px;width:22px;height:22px;font-size:11px}
  .faults{grid-template-columns:1fr 1fr!important;gap:10px!important;margin-top:28px}.shot{height:104px}.shot>*{transform:scale(.72)}.fault .b{padding:11px 11px 12px}.fault h3{font-size:16.5px}.fault p{display:none}.fault .s{font-size:10px;padding:3px 6px;margin-top:8px}
  .steps{gap:14px;margin-top:28px}.step h3{font-size:21px}.step p{font-size:15px}
- .founder .me{width:110px;height:110px}
  .mainp{padding:20px}.mainp h3{font-size:28px}.mainp p{font-size:15.5px}
  .frees{grid-template-columns:1fr 1fr;gap:9px}.fr{padding:13px 12px 12px}.fr b{font-size:15px;padding-right:0;margin-top:4px}.fr p{font-size:12.5px}.fr em{top:12px;right:10px;font-size:9px;padding:2px 6px}
  .fit>div{padding:18px}.fit li{font-size:15px}
- .term{display:none}.step{padding-top:12px}.step h3{margin-top:4px}
+ .term{font-size:11.5px;line-height:1.75;padding:14px 14px 16px;margin-top:24px;box-shadow:6px 6px 0 var(--lime)}.term .tt{font-size:10px}.step{padding-top:12px}.step h3{margin-top:4px}
+ .runs .rl{flex-basis:100%}.setup{margin-top:22px}.need,.guide{padding:20px}.need h3{font-size:21px}.guide h3{font-size:20px}
 }
 
 /* checkout window: Stripe Checkout opens on this page instead of a new one */
@@ -387,11 +400,13 @@ footer .row{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}footer 
 html.co-open,html.co-open body{overflow:hidden}
 @media(max-width:600px){.co{padding:0;align-items:flex-end}.co .box{max-width:none;max-height:94vh;border-radius:20px 20px 0 0;border-width:2px 0 0;box-shadow:none}}
 
+.setup{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:28px;align-items:stretch}.setup>div{margin-top:0!important;max-width:none!important}
+@media(max-width:940px){.setup{grid-template-columns:1fr}}
 .need{margin-top:26px;background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:22px 26px;box-shadow:5px 5px 0 var(--ink);max-width:860px}
 .need h3{font-size:24px;margin-bottom:10px}.need ul{list-style:none;display:grid;gap:10px}.need li{padding-left:28px;position:relative;line-height:1.5}
 .need li:before{content:"✓";position:absolute;left:0;top:0;font-weight:800;color:var(--ink);background:var(--lime);border:1.5px solid var(--ink);border-radius:6px;width:19px;height:19px;font-size:12px;display:grid;place-items:center;margin-top:3px}
 .founder .me{width:220px;height:275px;border-radius:18px;object-fit:cover;object-position:center 30%;border:2px solid var(--ink);box-shadow:8px 8px 0 var(--lime)}
-@media(max-width:700px){.founder .me{width:180px;height:225px}}
+@media(max-width:700px){.founder .box{grid-template-columns:96px 1fr;grid-template-areas:"me fh" "tx tx";column-gap:18px;align-items:center}.founder .me{width:96px;height:120px;border-radius:14px;box-shadow:5px 5px 0 var(--lime)}.founder h2{font-size:28px;margin-top:8px}.founder .ftx p:first-child{margin-top:22px}.founder p{font-size:17.5px}}
 
 .guide{margin-top:18px;background:#fff;border:2px dashed var(--ink);border-radius:16px;padding:22px 26px;max-width:860px}
 .guide h3{font-size:22px;margin-bottom:10px}.guide ol{padding-left:22px;display:grid;gap:8px}.guide li{line-height:1.5}.guide li::marker{font-family:"JetBrains Mono",monospace;font-weight:700}
@@ -445,9 +460,9 @@ fbq('track','ViewContent',{content_name:'Lead Hunter',content_ids:['leadhunter']
 <section class="dark" id="row" data-sec="one row"><div class="wrap">
  <span class="kick">The difference, in one row</span>
  <h2>Same business. <span class="hot">One row you can use.</span></h2>
- <p class="lead">Drag the handle. Left is what a typical list gives you. Right is what Lead Hunter gave me for the same hair salon in Tulsa.</p>
- <div class="cmp" id="cmp" style="--p:38%">
-  <div class="cmph"><span class="cb">Before · a typical list row</span><span class="micro" style="color:#a8a394">drag the handle</span><span class="ca">After · Lead Hunter</span></div>
+ <p class="lead">Before is what a typical list gives you. After is what Lead Hunter gave me for the same hair salon in Tulsa.</p>
+ <div class="cmp" id="cmp" style="--p:33.34%">
+  <div class="cmph"><button type="button" class="cb" data-p="100">Before<span class="lg"> · a typical list row</span></button><span class="micro hint" style="color:#a8a394">drag the handle</span><button type="button" class="ca" data-p="0">After · Lead Hunter</button></div>
   <div class="cmpb">
    <div class="layer after">
     <div class="cell"><span class="n">1</span><small>Business</small><div>Hair salon, Tulsa<br><span class="dim">name withheld</span></div></div>
@@ -466,7 +481,7 @@ fbq('track','ViewContent',{content_name:'Lead Hunter',content_ids:['leadhunter']
     <div class="cell"><small>Who to write to first</small><div class="q">?</div></div>
    </div>
    <div class="bar2"><span>‹›</span></div>
-   <input type="range" min="0" max="100" value="38" aria-label="Compare a scraper export row with a Lead Hunter row" id="cmpr">
+   <input type="range" min="0" max="100" step="0.01" value="33.34" aria-label="Compare a scraper export row with a Lead Hunter row" id="cmpr">
   </div>
  </div>
  <p class="micro" style="margin-top:12px;color:#a8a394">After: a real row from a run on hair salons in Tulsa, Oklahoma, on 11 December 2026. Name and contact details removed. Before: what a typical export row holds, shown for comparison.</p>
@@ -530,7 +545,7 @@ fbq('track','ViewContent',{content_name:'Lead Hunter',content_ids:['leadhunter']
   <div class="step"><i>STEP 3</i><h3>Open the file.</h3><p>Excel and CSV on your desktop, scored and sorted, plus the briefs for the top twenty.</p></div>
  </div>
  <div class="term"><div class="tt">Claude Code · Lead Hunter folder</div><div>&gt; find hairdressers in Munich</div><div class="d">✓ translating the trade for Germany · hairdresser to friseur</div><div class="d">✓ dropping chains, directories, dead addresses</div><div class="d">✓ checking each email domain can receive mail</div><div class="d">✓ opening each website · scoring 0 to 100</div><div class="l">✓ done · file opened · top 20 briefs written</div></div>
- <div class="need"><h3>What you need</h3><ul>
+ <div class="setup"><div class="need"><h3>What you need</h3><ul>
   <li><b>Claude Code or Codex.</b> Lead Hunter is a skill that runs inside them. They're separate products with their own plans.</li>
   <li><b>A computer with Python.</b> Mac, Windows or Linux. Python is free, and the guide links it.</li>
   <li><b>No API key, no account with me, no monthly bill.</b> Lead Hunter is $47 once.</li>
@@ -540,9 +555,9 @@ fbq('track','ViewContent',{content_name:'Lead Hunter',content_ids:['leadhunter']
   <li><b>Unzip the Lead Hunter folder</b>, for example onto your Desktop.</li>
   <li><b>Open the folder in Claude Code or Codex.</b> In the Claude desktop app, open the Code tab and choose the folder. In Codex, open the folder as your project.</li>
   <li><b>Ask: "find barbers in Berlin".</b> The first time, it sets itself up. When it asks to run the search, say yes: the search needs the internet.</li>
- </ol><p>The spreadsheet opens on its own when it's done, and stays in a Leads folder on your Desktop.</p></div>
+ </ol><p>The spreadsheet opens on its own when it's done, and stays in a Leads folder on your Desktop.</p></div></div>
  <p class="works"><b>Works for any trade.</b> 28 are already translated for 20 countries, so "hairdresser" becomes "friseur" in Germany on its own. Anything else, type it in the local language.</p>
- <div class="runs">Then keep going: <span class="chip">score an old list</span><span class="chip">teardown of the top 20</span><span class="chip">now do dentists in Leeds</span></div>
+ <div class="runs"><span class="rl">Then keep going:</span><span class="chip">score an old list</span><span class="chip">teardown of the top 20</span><span class="chip">now do dentists in Leeds</span></div>
 </div></section>
 
 <section data-sec="limits"><div class="wrap">
@@ -557,10 +572,12 @@ fbq('track','ViewContent',{content_name:'Lead Hunter',content_ids:['leadhunter']
 
 <section class="founder" data-sec="founder"><div class="wrap"><div class="box">
  <img class="me" src="img/leon-portrait.jpg" alt="Leon Ilišin, who built Lead Hunter" width="432" height="540" loading="lazy">
- <div><span class="kick">Who built it</span><h2>I bought the other ones first.</h2>
+ <div class="fh"><span class="kick">Who built it</span><h2>I bought the other ones first.</h2></div>
+ <div class="ftx">
  <p>I kept paying for scrapers. Every one handed me the same file: directories in it, portals in it, dead addresses in it, and no way to tell which row was worth an email.</p>
  <p>So I wrote the thing I'd actually asked for. It throws out the junk before I see it, scores what's left, and tells me what to say to the first twenty. If it doesn't do that for you, take the refund.</p>
- <p class="sig">Leon Ilišin · built it for my own outreach · getleadhunter@gmail.com</p></div>
+ <p class="sig">Leon Ilišin · built it for my own outreach · getleadhunter@gmail.com</p>
+ </div>
 </div></div></section>
 
 <section data-sec="sources"><div class="wrap">
@@ -580,10 +597,10 @@ fbq('track','ViewContent',{content_name:'Lead Hunter',content_ids:['leadhunter']
 </div></section>
 
 <section data-sec="cost"><div class="wrap">
- <span class="kick">What the same list costs elsewhere</span>
- <h2>The math.</h2>
- <div class="two" style="align-items:center">
-  <div class="pic"><img src="img/bills.jpg" alt="A pile of monthly bills next to one single receipt" width="1400" height="781" loading="lazy"></div>
+ <div class="two mathg">
+  <div><span class="kick">What the same list costs elsewhere</span>
+  <h2>The math.</h2>
+  <div class="pic"><img src="img/bills.jpg" alt="A pile of monthly bills next to one single receipt" width="1400" height="781" loading="lazy"></div></div>
   <div>
    <div class="costs">
     <div class="cr"><span>PhantomBuster <small>Start plan</small></span><b>$69 <i>every month</i></b></div>
@@ -633,8 +650,9 @@ fbq('track','ViewContent',{content_name:'Lead Hunter',content_ids:['leadhunter']
  </div>
 </div></section>
 
-<section data-sec="faq" style="padding-top:0"><div class="wrap narrow">
- <span class="kick">Questions</span><h2 style="margin-bottom:34px">Skeptical? Good. <span class="hot">Ask.</span></h2>
+<section data-sec="faq"><div class="wrap"><div class="faqg">
+ <div class="faqh"><span class="kick">Questions</span><h2>Skeptical? Good. <span class="hot">Ask.</span></h2><p class="lead">Anything else? Write to <a href="mailto:getleadhunter@gmail.com">getleadhunter@gmail.com</a>.</p></div>
+ <div class="faql">
  <details><summary>Is this just another scraper?</summary><p>It starts like one: it searches Google, Yahoo and Yandex for the trade and city you ask for. Then it does the part scrapers skip. It goes to each business's own website, reads it, throws out the chains, directories and dead addresses, and tells you what's wrong with the ones that are left. It doesn't pull pins from Google Maps or copy anyone's database.</p></details>
  <details><summary>I already use Apollo, a scraper or a bought list. Why add this?</summary><p>Keep them for what they do well. Lead Hunter covers the part they leave to you: small local businesses, their own websites, and what's wrong with each one. The minutes you spend opening a site before you write to it are already done in the row.</p></details>
  <details><summary>Won't plain Claude or ChatGPT do this for me?</summary><p>Ask a chat window for "barbers in Munich with bad websites" and you get a few names and some guesses. It can't work through hundreds of search results, open every contact page, check each email domain and write a spreadsheet from one sentence. Lead Hunter gives your Claude Code or Codex the tools that do that work, and the instructions to drive them.</p></details>
@@ -646,7 +664,8 @@ fbq('track','ViewContent',{content_name:'Lead Hunter',content_ids:['leadhunter']
  <details><summary>Is this allowed?</summary><p>It collects contact details that businesses publish about themselves. How you use them is on you: follow the law where you send (GDPR, CAN-SPAM), keep it to genuine business outreach and always offer a way to opt out. Automated searching can conflict with a search engine's terms, so run it at a sensible pace.</p></details>
  <details><summary>Why $47?</summary><p>It's the launch price for the first 100 buyers. Then it goes to $67. I count the sales and change the price when it hits 100.</p></details>
  <details><summary>How do refunds work?</summary><p>Fourteen days from purchase. Write to getleadhunter@gmail.com and you get your money back.</p></details>
-</div></section>
+ </div>
+</div></div></section>
 
 <section class="final" data-sec="final cta"><div class="wrap">
  <span class="kick">Tonight</span>
@@ -689,7 +708,13 @@ fbq('track','ViewContent',{content_name:'Lead Hunter',content_ids:['leadhunter']
  show(0,false);
  if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(function(){i=(i+1)%D.length;show(i,true)},4200);
 })();
-(function(){var c=document.getElementById('cmp'),r=document.getElementById('cmpr'),used=0;r.addEventListener('input',function(){c.style.setProperty('--p',r.value+'%');if(!used){used=1;if(window.rybbit&&window.rybbit.event)window.rybbit.event('v2_compare',{})}})})();
+(function(){var c=document.getElementById('cmp'),r=document.getElementById('cmpr'),used=0,mob=matchMedia('(max-width:600px)');
+ function note(){if(!used){used=1;if(window.rybbit&&window.rybbit.event)window.rybbit.event('v2_compare',{})}}
+ function set(p,anim){c.classList.toggle('drag',!anim);c.style.setProperty('--p',p+'%');r.value=p;c.setAttribute('data-s',p>=60?'b':'a')}
+ r.addEventListener('input',function(){set(+r.value,false);note()});
+ [].forEach.call(c.querySelectorAll('.cmph button'),function(b){b.addEventListener('click',function(){set(+b.getAttribute('data-p'),true);note()})});
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches||!('IntersectionObserver' in window)){set(mob.matches?0:33.34,false);return}
+ set(100,false);var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){io.disconnect();setTimeout(function(){set(mob.matches?0:33.34,true)},450)}},{rootMargin:'0px 0px -30% 0px'});io.observe(c)})();
 
 (function(){var t=document.getElementById('tabs'),p=document.querySelectorAll('.panel');t.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var i=+b.getAttribute('data-t');[].forEach.call(t.children,function(x,j){x.classList.toggle('on',j==i)});[].forEach.call(p,function(x,j){x.classList.toggle('on',j==i)});
   if(window.rybbit&&window.rybbit.event)window.rybbit.event('v2_persona',{persona:b.textContent})})})();
@@ -754,6 +779,13 @@ fbq('track','ViewContent',{content_name:'Lead Hunter',content_ids:['leadhunter']
     return true}};
 })();
 </script>
+<script>/* gentle reveal as sections scroll in */
+(function(){window.__rv=1;var sel='.cmp,.notes>div,.flow>.paper,.fault,.step,.term,.setup>div,.fit>div,.founder .me,.stab,.mathg .pic,.costs .cr,.guar';
+ var els=[].slice.call(document.querySelectorAll(sel));
+ els.forEach(function(e){var p=e.parentNode,k=[].indexOf.call(p.children,e);e.classList.add('rv');e.style.setProperty('--d',(Math.min(k,5)*0.08)+'s')});
+ if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion:reduce)').matches){els.forEach(function(e){e.classList.add('in')});return}
+ var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}})},{rootMargin:'0px 0px -8% 0px'});
+ els.forEach(function(e){io.observe(e)})})();</script>
 <script>(function(){var e=document.getElementById('airot');if(!e||matchMedia('(prefers-reduced-motion:reduce)').matches)return;var w=e.children,i=0;setInterval(function(){w[i].classList.remove('on');i=(i+1)%w.length;w[i].classList.add('on')},2600)})();</script>
 </body>
 </html>
