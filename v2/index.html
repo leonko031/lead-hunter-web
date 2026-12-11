@@ -2,14 +2,14 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Lead Hunter · which local businesses need what you sell</title>
+<title>Lead Hunter · a lead-finding skill for Claude Code and Codex</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="description" content="Type a trade and a city. Lead Hunter opens every local business's website and gives you a spreadsheet of the ones with something broken: the fault, what to sell, the price, and a checked email.">
-<meta property="og:title" content="Find the local businesses that need what you sell. And exactly why.">
-<meta property="og:description" content="Type a trade and a city. Every row carries the fault on their site, the job that fixes it, a price band and a checked email.">
+<meta name="description" content="A skill for Claude Code and Codex. Type a trade and a city, and get a spreadsheet of local businesses: what's broken on each website, what to sell them, a price to quote and their email.">
+<meta property="og:title" content="Find the local businesses that need what you sell. Now in your Claude Code.">
+<meta property="og:description" content="A skill for Claude Code and Codex. Type a trade and a city, and get a spreadsheet of local businesses: what's broken on each website, what to sell them, a price to quote and their email.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://getleadhunter.io/v2/">
 <meta property="og:image" content="https://getleadhunter.io/og.png">
@@ -50,6 +50,10 @@ section{padding:clamp(64px,8.5vw,116px) 0}
 .hero .grid{display:grid;grid-template-columns:1.08fr .92fr;gap:clamp(26px,4vw,56px);align-items:center}
 .pill{display:inline-flex;align-items:center;gap:9px;background:var(--ink);color:var(--bg);border-radius:8px;padding:7px 12px;font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:20px}
 .pill b{width:7px;height:7px;border-radius:50%;background:var(--lime)}
+.pill .pi{width:20px;height:20px;border-radius:6px;background:var(--lime);display:grid;place-items:center;flex:none}
+.rot{display:inline-grid;justify-items:start}.rot>span{grid-area:1/1;opacity:0;transform:translateY(.16em);transition:opacity .3s ease,transform .3s ease}.rot>.on{opacity:1;transform:none}
+.caps{font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);border-top:2px solid var(--ink);padding-top:14px;margin-top:24px;max-width:600px;line-height:1.7}
+.hero .cty{margin-top:10px;max-width:600px}
 .cta{margin-top:28px;display:flex;flex-wrap:wrap;align-items:center;gap:20px}
 .under{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--ink2)}
 .under span{display:inline-flex;align-items:center;gap:7px}.under svg{width:13px;height:13px;color:var(--hot)}
@@ -93,7 +97,7 @@ section{padding:clamp(64px,8.5vw,116px) 0}
 @media(max-width:940px){.srcs{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.srct{flex-wrap:nowrap}.srcs{grid-template-columns:1fr;gap:12px}.give{grid-template-columns:1fr 1fr}.give div:first-child{grid-column:1/-1}.srcend{font-size:16.5px}}
 /* hero sub + reframe */
-.hero .sub{font-size:21px;line-height:1.4;font-weight:600;color:var(--ink);margin:18px 0 10px;max-width:560px}
+.hero .sub{font-size:20px;line-height:1.5;font-weight:500;color:var(--ink2);margin:20px 0 4px;max-width:570px}.hero .sub b{color:var(--ink);font-weight:700}
 .hero .lead{font-size:17px}
 .hb b{font-weight:700}
 .reframe{background:var(--ink);color:var(--bg);text-align:center;padding:72px 0}
@@ -102,7 +106,7 @@ section{padding:clamp(64px,8.5vw,116px) 0}
 .stats div{padding:20px 14px;border-left:2px solid #3a3830;font-size:14.5px;color:#d8d5c8;line-height:1.35}.stats div:first-child{border-left:0}
 .stats b{display:block;font-family:"Bricolage Grotesque",sans-serif;font-size:44px;line-height:1;color:var(--lime);margin-bottom:6px}
 .reframe .btn{background:var(--lime);color:var(--ink)}
-@media(max-width:700px){.stats{grid-template-columns:1fr 1fr}.stats div:nth-child(3){border-left:0}.stats div:nth-child(n+3){border-top:2px solid #3a3830}.hero .sub{font-size:19px}.reframe{padding:56px 0}}
+@media(max-width:700px){.stats{grid-template-columns:1fr 1fr}.stats div:nth-child(3){border-left:0}.stats div:nth-child(n+3){border-top:2px solid #3a3830}.hero .sub{font-size:18px}.reframe{padding:56px 0}}
 /* strip */
 .strip{padding:0;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);background:var(--ink);color:var(--bg)}
 .strip .wrap{display:grid;grid-template-columns:repeat(4,1fr);padding-left:22px;padding-right:22px}
@@ -151,8 +155,8 @@ section{padding:clamp(64px,8.5vw,116px) 0}
 .notes b{color:#fffdf6;display:flex;gap:10px;align-items:center;font-size:17px;margin-bottom:4px}
 .notes b i{font-style:normal;width:24px;height:24px;border-radius:50%;background:var(--hot);color:#fff;font:700 12px "JetBrains Mono",monospace;display:grid;place-items:center;flex:none}
 
-.hb{list-style:none;margin-top:24px;display:grid;gap:10px;max-width:600px}
-.hb li{display:grid;grid-template-columns:22px 1fr;gap:11px;font-size:15.5px;color:var(--ink2);line-height:1.45}
+.hb{list-style:none;margin-top:26px;display:grid;gap:14px;max-width:600px}
+.hb li{display:grid;grid-template-columns:22px 1fr;gap:12px;font-size:16px;color:var(--ink2);line-height:1.5}
 .hb b{color:var(--ink)}.hb i{width:20px;height:20px;border-radius:5px;background:var(--ink);color:var(--lime);display:grid;place-items:center;margin-top:2px}.hb svg{width:11px;height:11px}
 .cmp{margin-top:44px;border-radius:16px;overflow:hidden;border:2px solid #fffdf6;background:#fffdf6;color:var(--ink)}
 .cmph{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--ink);padding:10px 12px;border-bottom:2px solid #fffdf6}
@@ -233,7 +237,8 @@ section{padding:clamp(64px,8.5vw,116px) 0}
 .step i{font-style:normal;font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--hot);font-weight:700;letter-spacing:.1em}
 .step h3{font-size:25px;letter-spacing:-.02em;margin-top:6px;line-height:1.1}.step p{color:var(--ink2);font-size:15.5px;margin-top:8px}
 .term{margin-top:30px;background:var(--ink);border-radius:16px;padding:18px 20px 22px;color:#e9e6d8;font-family:"JetBrains Mono",monospace;font-size:13.5px;line-height:1.95;overflow-x:auto;box-shadow:9px 9px 0 var(--lime)}
-.term .d{color:#958f7e}.term .l{color:var(--lime);font-weight:700}
+.term .d{color:#958f7e}
+.term .tt{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#958f7e;border-bottom:1px solid rgba(255,255,255,.14);padding-bottom:8px;margin-bottom:8px}.term .l{color:var(--lime);font-weight:700}
 .runs{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14.5px;color:var(--ink2)}
 .chip{font-family:"JetBrains Mono",monospace;font-size:12.5px;border:1.5px solid var(--ink);border-radius:8px;padding:5px 10px;background:var(--card);color:var(--ink)}
 /* founder */
@@ -309,6 +314,7 @@ footer .row{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}footer 
  .founder .box,.guar{grid-template-columns:1fr}
  .sticky .btn{width:auto}.mapw,.street{box-shadow:6px 6px 0 var(--ink)}
 }
+@media(max-width:400px){h1{font-size:9.1vw}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 /* sources table */
 .stab{margin-top:34px;border:2px solid var(--ink);border-radius:18px;overflow:hidden;background:var(--card);box-shadow:7px 7px 0 var(--ink)}
@@ -404,22 +410,21 @@ fbq('track','ViewContent',{content_name:'Lead Hunter',content_ids:['leadhunter']
 </head>
 <body>
 
-<div class="top"><span class="logo"><i><svg width="17" height="17" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="6.2" stroke="#c9f24b" stroke-width="2.2"/><circle cx="12" cy="12" r="1.9" fill="#c9f24b"/><path d="M12 2.6v3.6M12 17.8v3.6M2.6 12h3.6M17.8 12h3.6" stroke="#c9f24b" stroke-width="2.2" stroke-linecap="round"/></svg></i>LEAD HUNTER</span><span class="micro">$47 once · runs on your own computer</span></div>
+<div class="top"><span class="logo"><i><svg width="17" height="17" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="6.2" stroke="#c9f24b" stroke-width="2.2"/><circle cx="12" cy="12" r="1.9" fill="#c9f24b"/><path d="M12 2.6v3.6M12 17.8v3.6M2.6 12h3.6M17.8 12h3.6" stroke="#c9f24b" stroke-width="2.2" stroke-linecap="round"/></svg></i>LEAD HUNTER</span><span class="micro">$47 once · a skill for Claude Code and Codex</span></div>
 
 <section class="hero" data-sec="hero"><div class="wrap grid">
  <div>
-  <span class="pill"><b></b>For people who sell to local businesses</span>
-  <h1>Find the local businesses that need what you sell. <span class="hl">And exactly why.</span></h1>
-  <p class="sub">Type a trade and a city. Get a spreadsheet of local businesses: what's broken on each website, their email, and the job to pitch them.</p>
-  <p class="lead"><b>No coding.</b> It's a program on your own computer: you ask for a city in Claude Code or Codex, or paste one line into a terminal. A step-by-step setup guide comes with it.</p>
-  <div class="cta"><a class="btn big" href="https://buy.stripe.com/14A9AUfywf1SbQBgSQgA801">Get Lead Hunter, $47 <span class="arr">→</span></a><a class="link" href="#row">See a real row</a></div>
+  <span class="pill"><i class="pi"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="6.2" stroke="#14130f" stroke-width="2.6"/><circle cx="12" cy="12" r="2" fill="#14130f"/><path d="M12 2.6v3.6M12 17.8v3.6M2.6 12h3.6M17.8 12h3.6" stroke="#14130f" stroke-width="2.6" stroke-linecap="round"/></svg></i>Lead-finding skill for your AI</span>
+  <h1>Find the local businesses that need what you sell. Now in your <span class="rot" id="airot"><span class="hl on">Claude Code.</span><span class="hl" aria-hidden="true">Codex.</span></span></h1>
+  <p class="sub">Every lead list gives you names, <b>not a reason to write.</b> Ask Lead Hunter for a trade and a city. It opens each business's website and hands you a spreadsheet: what's broken, their email, and the job to pitch them.</p>
+  <div class="cta"><a class="btn big" href="https://buy.stripe.com/14A9AUfywf1SbQBgSQgA801">Get Lead Hunter, $47 <span class="arr">→</span></a></div>
   <ul class="hb">
-   <li><i><svg viewBox="0 0 12 12"><path d="M2 6.3l2.6 2.6L10 3.4" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span><b>It works on your city, or your $47 back.</b></span></li>
-   <li><i><svg viewBox="0 0 12 12"><path d="M2 6.3l2.6 2.6L10 3.4" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span><b>Every row tells you why to write. Or to skip.</b></span></li>
-   <li><i><svg viewBox="0 0 12 12"><path d="M2 6.3l2.6 2.6L10 3.4" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span><b>Any trade, any city, as often as you like.</b></span></li>
-   <li><i><svg viewBox="0 0 12 12"><path d="M2 6.3l2.6 2.6L10 3.4" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span><b>Pay once. No subscription, no credits.</b></span></li>
+   <li><i><svg viewBox="0 0 12 12"><path d="M2 6.3l2.6 2.6L10 3.4" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span><b>Works in the AI you already use.</b> It's a skill for Claude Code and Codex. You ask in plain English and it runs the whole search. No code, no API key.</span></li>
+   <li><i><svg viewBox="0 0 12 12"><path d="M2 6.3l2.6 2.6L10 3.4" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span><b>Every row tells you why to write.</b> What's broken on their website, what to sell them and a price to quote.</span></li>
+   <li><i><svg viewBox="0 0 12 12"><path d="M2 6.3l2.6 2.6L10 3.4" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span><b>It works on your city, or your $47 back.</b> Pay once, no subscription. You have 14 days to ask for a refund.</span></li>
   </ul>
-  <p class="micro" style="margin-top:16px">Mac, Windows or Linux · profiles for the US, UK, Ireland and 17 more countries · Canada, Australia and the rest run in worldwide mode</p>
+  <p class="caps">Works in Claude Code &amp; Codex · Setup guide included · Pay once</p>
+  <p class="micro cty">Profiles for the US, UK, Ireland and 17 more countries. Canada, Australia and the rest run in worldwide mode.</p>
  </div>
  <div>
   <div class="srcw" aria-label="The same business from five lead sources, then from Lead Hunter">
@@ -520,22 +525,22 @@ fbq('track','ViewContent',{content_name:'Lead Hunter',content_ids:['leadhunter']
  <span class="kick">How it runs</span>
  <h2>Three steps. <span class="hot">No code.</span></h2>
  <div class="steps">
-  <div class="step"><i>STEP 1</i><h3>Install the folder once.</h3><p>A guide walks you through it on Mac, Windows or Linux, written for people who don't code.</p></div>
-  <div class="step"><i>STEP 2</i><h3>Type a trade and a city.</h3><p>Open the folder in Claude Code or Codex and ask. A plain terminal works too.</p></div>
+  <div class="step"><i>STEP 1</i><h3>Add it to your AI once.</h3><p>Unzip the folder and open it in Claude Code or Codex. It sets itself up the first time you ask. The guide walks you through it on Mac, Windows or Linux.</p></div>
+  <div class="step"><i>STEP 2</i><h3>Ask for a trade and a city.</h3><p>Type it like a message: "find plumbers in Austin". It runs the search on your own computer.</p></div>
   <div class="step"><i>STEP 3</i><h3>Open the file.</h3><p>Excel and CSV on your desktop, scored and sorted, plus the briefs for the top twenty.</p></div>
  </div>
- <div class="term"><div>&gt; find hairdressers in Munich</div><div class="d">✓ translating the trade for Germany · hairdresser to friseur</div><div class="d">✓ dropping chains, directories, dead addresses</div><div class="d">✓ checking each email domain can receive mail</div><div class="d">✓ opening each website · scoring 0 to 100</div><div class="l">✓ done · file opened · top 20 briefs written</div></div>
+ <div class="term"><div class="tt">Claude Code · Lead Hunter folder</div><div>&gt; find hairdressers in Munich</div><div class="d">✓ translating the trade for Germany · hairdresser to friseur</div><div class="d">✓ dropping chains, directories, dead addresses</div><div class="d">✓ checking each email domain can receive mail</div><div class="d">✓ opening each website · scoring 0 to 100</div><div class="l">✓ done · file opened · top 20 briefs written</div></div>
  <div class="need"><h3>What you need</h3><ul>
-  <li><b>A computer and Python.</b> Mac, Windows or Linux. Python is free, and the guide links it.</li>
-  <li><b>Claude Code or Codex, if you want to ask in plain English.</b> They're separate products with their own plans. If you don't use either, a plain terminal runs the same tool and makes the same file.</li>
+  <li><b>Claude Code or Codex.</b> Lead Hunter is a skill that runs inside them. They're separate products with their own plans.</li>
+  <li><b>A computer with Python.</b> Mac, Windows or Linux. Python is free, and the guide links it.</li>
   <li><b>No API key, no account with me, no monthly bill.</b> Lead Hunter is $47 once.</li>
  </ul></div>
- <div class="guide"><h3>From the setup guide</h3><ol>
+ <div class="guide"><h3>Setup, step by step</h3><ol>
   <li><b>Install Python, one time.</b> It's free. The guide links the download.</li>
   <li><b>Unzip the Lead Hunter folder</b>, for example onto your Desktop.</li>
-  <li><b>Open a terminal inside that folder.</b> On a Mac: right-click the folder, Services, New Terminal at Folder. On Windows: type powershell in the folder's address bar.</li>
-  <li><b>Copy and paste one block</b>, press Enter, wait until it finishes. Then type a trade and a city.</li>
- </ol><p>Prefer no commands at all? Open the folder in Claude Code or Codex and just say "find barbers in Berlin".</p></div>
+  <li><b>Open the folder in Claude Code or Codex.</b> In the Claude desktop app, open the Code tab and choose the folder. In Codex, open the folder as your project.</li>
+  <li><b>Ask: "find barbers in Berlin".</b> The first time, it sets itself up. When it asks to run the search, say yes: the search needs the internet.</li>
+ </ol><p>The spreadsheet opens on its own when it's done, and stays in a Leads folder on your Desktop.</p></div>
  <p class="works"><b>Works for any trade.</b> 28 are already translated for 20 countries, so "hairdresser" becomes "friseur" in Germany on its own. Anything else, type it in the local language.</p>
  <div class="runs">Then keep going: <span class="chip">score an old list</span><span class="chip">teardown of the top 20</span><span class="chip">now do dentists in Leeds</span></div>
 </div></section>
@@ -545,7 +550,7 @@ fbq('track','ViewContent',{content_name:'Lead Hunter',content_ids:['leadhunter']
  <h2>Who it's for. <span class="hot">And who it isn't.</span></h2>
  <p class="lead">It finds who to write to, and why. The pitch, the sending and the replies are yours.</p>
  <div class="fit">
-  <div class="yes"><h3>It's for you if</h3><ul><li><i><svg viewBox="0 0 12 12"><path d="M2 6.3l2.6 2.6L10 3.4" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>You build websites, do SEO, run ads or sell software to local businesses.</span></li><li><i><svg viewBox="0 0 12 12"><path d="M2 6.3l2.6 2.6L10 3.4" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>You'd rather send twenty emails with a reason than five hundred without one.</span></li><li><i><svg viewBox="0 0 12 12"><path d="M2 6.3l2.6 2.6L10 3.4" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>You can open a folder in Claude Code, Codex or a terminal. The guide covers the rest.</span></li></ul></div>
+  <div class="yes"><h3>It's for you if</h3><ul><li><i><svg viewBox="0 0 12 12"><path d="M2 6.3l2.6 2.6L10 3.4" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>You build websites, do SEO, run ads or sell software to local businesses.</span></li><li><i><svg viewBox="0 0 12 12"><path d="M2 6.3l2.6 2.6L10 3.4" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>You'd rather send twenty emails with a reason than five hundred without one.</span></li><li><i><svg viewBox="0 0 12 12"><path d="M2 6.3l2.6 2.6L10 3.4" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>You can open a folder in Claude Code or Codex. The guide covers the rest.</span></li></ul></div>
   <div class="no"><h3>It isn't for you if</h3><ul><li><i class="x"><svg viewBox="0 0 12 12"><path d="M3 3l6 6M9 3l-6 6" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg></i><span><b>You want it to send the emails.</b> It builds the list and the briefs. Sending is yours.</span></li><li><i class="x"><svg viewBox="0 0 12 12"><path d="M3 3l6 6M9 3l-6 6" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg></i><span><b>You need it right without checking.</b> It isn't 100% accurate. Check anything before a client sees it.</span></li><li><i class="x"><svg viewBox="0 0 12 12"><path d="M3 3l6 6M9 3l-6 6" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg></i><span><b>You want thousands of rows.</b> A city gives what it has, and twenty briefs is a cap.</span></li><li><i class="x"><svg viewBox="0 0 12 12"><path d="M3 3l6 6M9 3l-6 6" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg></i><span><b>You want updates forever.</b> Updates run 12 months, and it relies on public search engines. When they change, it can need one.</span></li></ul></div>
  </div>
 </div></section>
@@ -632,9 +637,9 @@ fbq('track','ViewContent',{content_name:'Lead Hunter',content_ids:['leadhunter']
  <span class="kick">Questions</span><h2 style="margin-bottom:34px">Skeptical? Good. <span class="hot">Ask.</span></h2>
  <details><summary>Is this just another scraper?</summary><p>It starts like one: it searches Google, Yahoo and Yandex for the trade and city you ask for. Then it does the part scrapers skip. It goes to each business's own website, reads it, throws out the chains, directories and dead addresses, and tells you what's wrong with the ones that are left. It doesn't pull pins from Google Maps or copy anyone's database.</p></details>
  <details><summary>I already use Apollo, a scraper or a bought list. Why add this?</summary><p>Keep them for what they do well. Lead Hunter covers the part they leave to you: small local businesses, their own websites, and what's wrong with each one. The minutes you spend opening a site before you write to it are already done in the row.</p></details>
- <details><summary>Won't plain Claude or ChatGPT do this for me?</summary><p>Ask a chat window for "barbers in Munich with bad websites" and you get a few names and some guesses. It can't work through hundreds of search results, open every contact page, check each email domain and write a spreadsheet from one sentence. The folder is the set of tools that does that work, plus the instructions that let your assistant drive them.</p></details>
- <details><summary>Do I need to know how to code?</summary><p>No. You open the folder in Claude Code or Codex and ask in plain language. The guide covers setup step by step, and a terminal is there if you prefer one.</p></details>
- <details><summary>Do I need Claude Code or Codex? An API key? A subscription?</summary><p>No API key, no subscription and no account with me. Claude Code and Codex are separate products with their own plans, and with either one you simply ask for a city. Neither is required: the guide shows the terminal route, same file, same result.</p></details>
+ <details><summary>Won't plain Claude or ChatGPT do this for me?</summary><p>Ask a chat window for "barbers in Munich with bad websites" and you get a few names and some guesses. It can't work through hundreds of search results, open every contact page, check each email domain and write a spreadsheet from one sentence. Lead Hunter gives your Claude Code or Codex the tools that do that work, and the instructions to drive them.</p></details>
+ <details><summary>Do I need to know how to code?</summary><p>No. You open the folder in Claude Code or Codex and ask in plain English. It runs everything for you, and the guide covers setup step by step.</p></details>
+ <details><summary>Do I need Claude Code or Codex? An API key? A subscription?</summary><p>You need one of the two: Lead Hunter is a skill that runs inside Claude Code or Codex. They're separate products with their own plans. You don't need an API key, a subscription or an account with me.</p></details>
  <details><summary>Will the emails be info@ addresses?</summary><p>You get the address the business publishes on its own contact page. For a small local business that's often the inbox the owner reads. It doesn't promise an owner's name and it doesn't invent one. It does check that the domain can receive mail, and drops the ones that can't.</p></details>
  <details><summary>Which countries does it cover?</summary><p>Twenty countries have their own profile: Croatia, Slovenia, Germany, Austria, Czechia, Hungary, Poland, Italy, France, Spain, Netherlands, Belgium, United Kingdom, Ireland, United States, Sweden, Norway, Denmark, Finland and Iceland. Everywhere else, Canada and Australia included, runs in worldwide mode: type the trade and the city in English. Coverage varies: the profiles I use myself are the sharpest.</p></details>
  <details><summary>Does it work on Windows?</summary><p>Yes. Mac, Windows and Linux.</p></details>
@@ -648,7 +653,7 @@ fbq('track','ViewContent',{content_name:'Lead Hunter',content_ids:['leadhunter']
  <h2>Pick a trade. Pick your city. <span class="hl">See who needs you tonight.</span></h2>
  <p class="lead" style="margin:0 auto 28px;color:var(--ink)">Run one search and open the file. If it isn't what this page says it is, your $47 comes back.</p>
  <a class="btn big" href="https://buy.stripe.com/14A9AUfywf1SbQBgSQgA801">Get Lead Hunter, $47 <span class="arr">→</span></a>
- <p class="micro" style="margin-top:20px;color:var(--ink2)">$47 once · 14-day refund · runs on your own computer</p>
+ <p class="micro" style="margin-top:20px;color:var(--ink2)">$47 once · 14-day refund · works in Claude Code and Codex</p>
 </div></section>
 
 <footer><div class="wrap">
@@ -749,5 +754,6 @@ fbq('track','ViewContent',{content_name:'Lead Hunter',content_ids:['leadhunter']
     return true}};
 })();
 </script>
+<script>(function(){var e=document.getElementById('airot');if(!e||matchMedia('(prefers-reduced-motion:reduce)').matches)return;var w=e.children,i=0;setInterval(function(){w[i].classList.remove('on');i=(i+1)%w.length;w[i].classList.add('on')},2600)})();</script>
 </body>
 </html>
