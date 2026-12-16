@@ -2,20 +2,17 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Thank you - Lead Hunter</title>
+<title>Download Lead Hunter</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <script src="/legal.js" defer></script>
 <!-- Rybbit analytics -->
-<script
-    src="https://app.rybbit.io/api/script.js?siteId=d9ab33a0ac62"
-    defer
-></script>
+<script src="https://app.rybbit.io/api/script.js?siteId=d9ab33a0ac62" defer></script>
 <!-- Meta Pixel Code -->
 <script>
 !function(f,b,e,v,n,t,s)
@@ -53,64 +50,160 @@ src="https://www.facebook.com/tr?id=1598676908587208&ev=PageView&noscript=1"
 })();
 </script>
 <style>
-  *{margin:0;padding:0;box-sizing:border-box}
-  body{background:#08080a;color:#f4f4f6;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif;
-       min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;
-       background-image:linear-gradient(rgba(255,255,255,.02) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.02) 1px,transparent 1px);
-       background-size:64px 64px}
-  .wrap{max-width:560px;width:100%}
-  .mark{display:inline-flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.02em;font-size:16px;margin-bottom:40px}
-  .kicker{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#b6ff3d;margin-bottom:16px}
-  h1{font-size:clamp(30px,5vw,44px);font-weight:600;letter-spacing:-.035em;line-height:1.08;margin-bottom:20px;text-wrap:pretty}
-  p{font-size:16px;line-height:1.7;color:#9a9aa3;margin-bottom:16px;text-wrap:pretty}
-  .btn{display:inline-flex;align-items:center;gap:8px;background:#b6ff3d;color:#0a0a0c;text-decoration:none;
-       font-weight:600;font-size:15px;padding:15px 26px;border-radius:12px;margin:16px 0 28px;transition:background .2s}
-  .btn:hover{background:#d3ff85}
-  .steps{border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03);border-radius:16px;padding:22px 24px}
-  .steps p{margin:0 0 12px;font-size:15px;color:#c9c9d1}
-  .steps p:last-child{margin:0}
-  .steps b{color:#f4f4f6;font-weight:600}
-  .foot{margin-top:28px;font-size:13.5px;color:#71717b}
-  .foot a{color:#b6ff3d;text-decoration:none}
+:root{--bg:#f6f4ec;--bg2:#ecE9dd;--card:#fffdf6;--ink:#14130f;--ink2:#4b483f;--ink3:#807b6e;--line:rgba(20,19,15,.13);--hot:#ff4a1c;--lime:#c9f24b}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.top{display:flex;align-items:center;gap:12px;padding:18px 22px;max-width:860px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:10px;font-family:"JetBrains Mono",monospace;font-weight:700;font-size:13px;letter-spacing:.18em;text-decoration:none}
+.logo i{width:28px;height:28px;border-radius:8px;background:var(--ink);display:grid;place-items:center}
+.wrap{max-width:860px;margin:0 auto;padding:0 22px 64px}
+.kick{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);font-weight:500;display:flex;align-items:center;gap:10px}
+.kick:before{content:"";width:9px;height:9px;border-radius:50% 50% 50% 0;background:var(--hot);transform:rotate(-45deg)}
+.kick.ok:before{border-radius:50%;background:#2c9b3e;transform:none}
+h1,h2{font-family:"Bricolage Grotesque",Inter,system-ui,sans-serif;font-weight:800;letter-spacing:-.035em;line-height:1.02}
+h1{font-size:clamp(36px,6vw,58px);margin:16px 0 0;max-width:720px}
+h2{font-size:clamp(28px,4vw,40px);margin-top:12px}
+.hl{background:var(--lime);padding:0 .12em;border-radius:.12em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.lead{font-size:clamp(17px,2vw,20px);color:var(--ink2);max-width:640px;margin-top:18px}
+/* download card */
+.dl{margin-top:30px;background:var(--card);border:2px solid var(--ink);border-radius:18px;box-shadow:8px 8px 0 var(--ink);padding:clamp(22px,4vw,34px);display:grid;grid-template-columns:1fr auto;gap:22px;align-items:center}
+.file{display:flex;align-items:center;gap:16px}
+.zip{width:58px;height:70px;flex:none;border:2px solid var(--ink);border-radius:8px;background:var(--lime);position:relative;display:grid;place-items:end center;padding-bottom:8px;font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:700;letter-spacing:.06em}
+.zip:before{content:"";position:absolute;top:-2px;right:-2px;width:18px;height:18px;background:var(--bg);border-left:2px solid var(--ink);border-bottom:2px solid var(--ink);border-radius:0 6px 0 6px}
+.zip:after{content:"";position:absolute;top:8px;left:50%;width:6px;height:26px;margin-left:-3px;background:repeating-linear-gradient(var(--ink) 0 4px,transparent 4px 8px)}
+.file b{display:block;font-size:19px;letter-spacing:-.01em}
+.file span{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--ink3)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--ink);color:var(--lime);text-decoration:none;font-weight:700;font-size:18px;padding:18px 30px;border-radius:14px;border:2px solid var(--ink);box-shadow:5px 5px 0 var(--hot);transition:transform .12s,box-shadow .12s,opacity .2s;white-space:nowrap;cursor:pointer;font-family:inherit}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--hot)}
+.btn:active{transform:translate(3px,3px);box-shadow:none}
+.btn[aria-disabled="true"]{opacity:.6;pointer-events:none;box-shadow:5px 5px 0 rgba(20,19,15,.2)}
+.btn svg{flex:none}
+.spin{width:16px;height:16px;border:2.5px solid rgba(201,242,75,.35);border-top-color:var(--lime);border-radius:50%;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.dlnote{grid-column:1/-1;border-top:1px dashed var(--line);padding-top:16px;font-size:15px;color:var(--ink2)}
+.dlnote b{color:var(--ink)}
+.wait{display:none;grid-column:1/-1;background:#fff4d6;border:1.5px solid #e9c46a;border-radius:12px;padding:14px 16px;font-size:15.5px;color:var(--ink)}
+.wait button{font:inherit;font-weight:700;background:none;border:0;text-decoration:underline;text-decoration-color:var(--hot);text-decoration-thickness:2px;text-underline-offset:4px;cursor:pointer;color:var(--ink);padding:0}
+/* steps */
+.how{margin-top:clamp(48px,7vw,72px)}
+.steps{list-style:none;margin-top:26px;display:grid;gap:14px;counter-reset:s}
+.steps>li{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:20px 22px 20px 74px;position:relative;counter-increment:s}
+.steps>li:before{content:counter(s);position:absolute;left:20px;top:18px;width:36px;height:36px;border-radius:10px;background:var(--ink);color:var(--lime);font-family:"JetBrains Mono",monospace;font-weight:700;font-size:16px;display:grid;place-items:center}
+.steps h3{font-family:"Bricolage Grotesque",Inter,sans-serif;font-weight:800;font-size:21px;letter-spacing:-.02em;line-height:1.2}
+.steps p{font-size:15.5px;color:var(--ink2);margin-top:6px}
+.steps p b{color:var(--ink)}
+.os{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;margin-top:10px;font-size:15px;color:var(--ink2)}
+.os span{font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:var(--bg2);border-radius:6px;padding:3px 8px;align-self:start;margin-top:2px;color:var(--ink)}
+.cmd{margin-top:12px;background:var(--ink);color:#e9e6da;border-radius:12px;padding:12px 14px;font-family:"JetBrains Mono",monospace;font-size:14px;display:grid;gap:8px}
+.cmd div{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.cmd small{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:#9b968a;min-width:96px}
+.cmd code{color:var(--lime);font-family:inherit;font-weight:700}
+.cmd button{margin-left:auto;font:inherit;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);background:var(--lime);border:0;border-radius:6px;padding:5px 9px;cursor:pointer}
+.tip{margin-top:10px;font-size:14.5px;color:var(--ink2);background:var(--bg);border-radius:10px;padding:10px 12px}
+.guide{margin-top:22px;display:flex;gap:14px;align-items:flex-start;background:var(--lime);border:2px solid var(--ink);border-radius:16px;padding:18px 20px;font-size:15.5px}
+.guide b{display:block;font-size:17px}
+.help{margin-top:clamp(40px,6vw,56px);border-top:2px solid var(--ink);padding-top:22px;display:grid;grid-template-columns:1fr 1fr;gap:22px;font-size:15.5px;color:var(--ink2)}
+.help b{display:block;color:var(--ink);font-size:16.5px;margin-bottom:4px}
+.help a{font-weight:600;text-decoration:underline;text-decoration-color:var(--hot);text-decoration-thickness:2px;text-underline-offset:4px;color:var(--ink)}
+.legal{margin-top:28px;font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--ink3)}
+.legal a{color:var(--ink3);text-decoration:none;margin-right:14px}
+@media(max-width:640px){
+ .dl{grid-template-columns:1fr;box-shadow:6px 6px 0 var(--ink)}
+ .btn{width:100%;font-size:17px;padding:17px 20px}
+ .steps>li{padding:18px 16px 18px 62px}
+ .steps>li:before{left:14px;top:16px;width:32px;height:32px;font-size:15px}
+ .os{grid-template-columns:1fr;gap:4px}
+ .os span{justify-self:start}
+ .os div{margin-bottom:8px}
+ .os div:last-child{margin-bottom:0}
+ .cmd{padding:12px}
+ .cmd div{display:grid;grid-template-columns:1fr auto;gap:6px 10px;align-items:center}
+ .cmd small{min-width:0}
+ .cmd code{grid-column:1/-1;grid-row:2;font-size:12.5px;letter-spacing:-.01em}
+ .cmd button{grid-column:2;grid-row:1}
+ .help{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){.spin{animation:none}.btn{transition:none}}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <span class="mark">
-    <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" style="flex-shrink:0">
-      <rect width="24" height="24" rx="7" fill="#b6ff3d"></rect>
-      <circle cx="12" cy="12" r="4.6" fill="none" stroke="#0a0a0c" stroke-width="1.8"></circle>
-      <circle cx="12" cy="12" r="1.4" fill="#0a0a0c"></circle>
-      <path d="M12 3.4v3.2M12 17.4v3.2M3.4 12h3.2M17.4 12h3.2" stroke="#0a0a0c" stroke-width="1.8" stroke-linecap="round"></path>
-    </svg>
-    Lead Hunter
-  </span>
-  <p class="kicker">Payment received</p>
-  <h1>It is yours. Download the folder and run your first city.</h1>
-  <p>The same link is in your inbox, so you can come back to it later. If it is not there in a few minutes, look in spam, then write to us.</p>
-  <a class="btn" id="dl" data-rybbit-event="download_click" href="#" aria-disabled="true" style="opacity:.55;pointer-events:none">Preparing your download…</a>
-  <p id="dlnote" style="display:none;margin-top:12px">Your download link is in your inbox. It arrives within a few minutes of payment.</p>
-  <div class="steps">
-    <p><b>1.</b> Unzip the folder anywhere on your computer.</p>
-    <p><b>2.</b> Open the folder in Claude Code or Codex and ask for a trade and a city. The guide walks you through setup.</p>
-    <p><b>3.</b> Type the trade and the city you want, in plain words. The guide inside has the exact first line if you would rather copy it.</p>
-  </div>
-  <p class="foot">Questions or trouble running it: <a href="mailto:getleadhunter@gmail.com">getleadhunter@gmail.com</a>. Fourteen days to change your mind.</p>
-  <p class="foot" style="margin-top:14px"><a href="#terms" data-lh-legal="terms" style="color:#9a9aa3">Terms</a> &nbsp;·&nbsp; <a href="#privacy" data-lh-legal="privacy" style="color:#9a9aa3">Privacy</a> &nbsp;·&nbsp; <a href="#refunds" data-lh-legal="refunds" style="color:#9a9aa3">Refunds</a></p>
-</div>
+
+<div class="top"><a class="logo" href="/"><i><svg width="17" height="17" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="6.2" stroke="#c9f24b" stroke-width="2.2"/><circle cx="12" cy="12" r="1.9" fill="#c9f24b"/><path d="M12 2.6v3.6M12 17.8v3.6M2.6 12h3.6M17.8 12h3.6" stroke="#c9f24b" stroke-width="2.2" stroke-linecap="round"/></svg></i>LEAD HUNTER</a></div>
+
+<main class="wrap">
+ <p class="kick ok">Payment received</p>
+ <h1>It's yours.<br><span class="hl">Download Lead Hunter.</span></h1>
+ <p class="lead">Click the button to download the folder, then follow the five steps below. Setup takes about five minutes, once.</p>
+
+ <div class="dl">
+  <div class="file"><div class="zip" aria-hidden="true">ZIP</div><div><b>LeadHunter.zip</b><span>Version 2.0 · Mac, Windows or Linux</span></div></div>
+  <a class="btn" id="dl" data-rybbit-event="download_click" href="#" aria-disabled="true"><i class="spin" aria-hidden="true"></i><span>Getting your download…</span></a>
+  <div class="wait" id="wait" role="status">Your download is still being confirmed with the payment provider. <button type="button" id="retry">Try again</button>. The same link also arrives in your inbox within a few minutes.</div>
+  <p class="dlnote"><b>We emailed you the same link</b> to the address you paid with, so you can download it again any time. Not there? Check spam, or write to <a href="mailto:getleadhunter@gmail.com">getleadhunter@gmail.com</a>.</p>
+ </div>
+
+ <section class="how">
+  <p class="kick">Set it up</p>
+  <h2>Five steps to your first list.</h2>
+  <ol class="steps">
+   <li><h3>Install Python. It's free.</h3>
+    <p>Lead Hunter needs it to run. Go to <a href="https://www.python.org/downloads/" target="_blank" rel="noopener">python.org/downloads</a> and click the yellow Download Python button.</p>
+    <div class="os"><span>Mac</span><div>Open the file and click Continue, then Install.</div><span>Windows</span><div>On the first screen, tick <b>"Add python.exe to PATH"</b> at the bottom, then click Install Now.</div></div>
+    <p class="tip">Not sure if you already have it? Skip this step. If Python is missing, Claude or Codex tells you when you ask for your first search.</p></li>
+   <li><h3>Unzip the folder.</h3>
+    <div class="os"><span>Mac</span><div>Double-click LeadHunter.zip in Downloads. Drag the LeadHunter folder into Documents.</div><span>Windows</span><div>Right-click LeadHunter.zip, choose <b>Extract All…</b>, then Extract. Move the LeadHunter folder into Documents.</div></div></li>
+   <li><h3>Open it in Claude Code or Codex.</h3>
+    <div class="os"><span>Claude Code</span><div>In the Claude desktop app, open the <b>Code</b> tab, start a new session and choose the LeadHunter folder.</div><span>Codex</span><div>Open the Codex app and open the LeadHunter folder as your project.</div></div></li>
+   <li><h3>Ask for a trade and a city.</h3>
+    <p>Pick one trade and one city you already sell to, and type:</p>
+    <div class="cmd"><div><small>Claude Code</small><code>/lead-hunter plumbers in Austin</code><button type="button" data-copy="/lead-hunter plumbers in Austin">Copy</button></div><div><small>Codex</small><code>$lead-hunter plumbers in Austin</code><button type="button" data-copy="$lead-hunter plumbers in Austin">Copy</button></div></div>
+    <p>The first time, it sets itself up in about a minute. When it asks to run a command, allow it: the search needs the internet. On a Mac, if it asks to use your Desktop folder, click Allow. You get a list of up to 50 businesses with email, phone and website.</p></li>
+   <li><h3>Say yes to the audit.</h3>
+    <p>Under the list it asks <b>"Want the full audit?"</b> Say yes. It opens every website, scores each business 0 to 100 and writes the briefs: what's wrong, what to sell them and a price to quote. The files open on their own and stay in a Leads folder on your Desktop.</p></li>
+  </ol>
+  <div class="guide"><div><b>The full guide is inside the folder.</b>Open START-HERE.html in your browser. It has every step with Mac, Windows and Linux, how to read the spreadsheet, and what to do if something goes wrong.</div></div>
+ </section>
+
+ <div class="help">
+  <div><b>Stuck on a step?</b>Write to <a href="mailto:getleadhunter@gmail.com">getleadhunter@gmail.com</a> with a screenshot of where you are. I answer myself.</div>
+  <div><b>14 days to change your mind.</b>Run it on your own city. If it isn't what the page said, write to the same address and your money comes back.</div>
+ </div>
+ <p class="legal"><a href="#terms" data-lh-legal="terms">Terms</a><a href="#privacy" data-lh-legal="privacy">Privacy</a><a href="#refunds" data-lh-legal="refunds">Refunds</a></p>
+</main>
+
 <script>
-/* the download link is never in this page: the server hands it out only for a paid Checkout Session */
+/* The download link is never written into this page: the server hands it out only
+   for a Checkout Session that Stripe says is complete and paid. */
 (function(){
-  var a=document.getElementById('dl'),note=document.getElementById('dlnote');
+  var a=document.getElementById('dl'),wait=document.getElementById('wait'),retry=document.getElementById('retry');
+  var label=a.querySelector('span'),spin=a.querySelector('.spin');
   var sid=new URLSearchParams(location.search).get('session_id')||'';
-  function fail(){a.style.display='none';note.style.display='block'}
-  if(!/^cs_(live|test)_[A-Za-z0-9]+$/.test(sid))return fail();
-  var tries=0;
-  (function go(){fetch('https://leadhunter-delivery.fly.dev/download-link?session_id='+encodeURIComponent(sid),{cache:'no-store'})
-    .then(function(r){return r.json()}).then(function(d){
-      if(d&&d.url){a.href=d.url;a.textContent='Download Lead Hunter';a.removeAttribute('aria-disabled');a.style.opacity='';a.style.pointerEvents=''}
-      else if(++tries<4){setTimeout(go,2500)} else fail()})
-    .catch(function(){if(++tries<4){setTimeout(go,2500)} else fail()})})();
+  var tries=0,MAX=8;
+  function ready(url){
+    a.href=url;a.removeAttribute('aria-disabled');wait.style.display='none';
+    spin.outerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    spin=null;label.textContent='Download Lead Hunter';
+  }
+  function slow(){wait.style.display='block';label.textContent='Waiting for the payment…'}
+  function go(){
+    if(!/^cs_(live|test)_[A-Za-z0-9]+$/.test(sid)){a.style.display='none';wait.innerHTML='Your download link is in the email we sent you after payment. Can\'t find it? Check spam, or write to <a href="mailto:getleadhunter@gmail.com">getleadhunter@gmail.com</a>.';wait.style.display='block';return}
+    fetch('https://leadhunter-delivery.fly.dev/download-link?session_id='+encodeURIComponent(sid),{cache:'no-store'})
+      .then(function(r){return r.json()})
+      .then(function(d){if(d&&d.url)ready(d.url);else again()})
+      .catch(again);
+  }
+  function again(){if(++tries<MAX)setTimeout(go,tries<3?1500:3000);else slow()}
+  retry.addEventListener('click',function(){tries=0;wait.style.display='none';label.textContent='Getting your download…';go()});
+  go();
+  /* copy buttons */
+  document.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('[data-copy]');if(!b)return;
+    var t=b.getAttribute('data-copy');
+    function done(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1600)}
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,function(){});
+  });
 })();
 </script>
 </body>
