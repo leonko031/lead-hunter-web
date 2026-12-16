@@ -202,7 +202,8 @@ h2{font-size:clamp(28px,4vw,40px);margin-top:12px}
     var b=e.target.closest&&e.target.closest('[data-copy]');if(!b)return;
     var t=b.getAttribute('data-copy');
     function done(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1600)}
-    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,function(){});
+    function old(){var x=document.createElement('textarea');x.value=t;x.setAttribute('readonly','');x.style.position='fixed';x.style.opacity='0';document.body.appendChild(x);x.select();try{if(document.execCommand('copy'))done()}catch(err){}document.body.removeChild(x)}
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,old);else old();
   });
 })();
 </script>
