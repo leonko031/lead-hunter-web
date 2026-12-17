@@ -2,7 +2,7 @@
    Opens from any element with data-lh-legal="terms|privacy|refunds", or from #terms, #privacy, #refunds in the URL.
    The home page is a bundle that rebuilds its DOM after load, so the modal is created on first open, never at parse time. */
 (function () {
-  var UPDATED = '11 December 2026';
+  var UPDATED = 'December 17, 2026';
   var MAIL = 'getleadhunter@gmail.com';
   var DOCS = {
     terms: { title: 'Terms of Service', kicker: 'Terms', html: '' +
@@ -14,7 +14,7 @@
       '<p>Claude Code and Codex are separate products from other companies. You need your own access to one of them, with its own terms and its own cost. Lead Hunter does not include it.</p>' +
       '<h3>3. Price, payment and delivery</h3>' +
       '<p>The price is the one shown at checkout, paid once: 47 US dollars for the first 100 buyers, then 67 US dollars. There is no subscription and nothing is charged again. After payment you receive the download link on screen and by email at the address you gave Stripe. If the email does not arrive within a few minutes, check spam, then write to us and we send it by hand.</p>' +
-      '<h3>4. Your licence</h3>' +
+      '<h3>4. Your license</h3>' +
       '<p>You may install and run Lead Hunter on computers you control, for your own business or freelance work, on as many cities and trades as you like, for as long as you like. If you run a company or an agency, your own team may use it for that company\'s work.</p>' +
       '<p>You may change the code for your own use. You may not sell, rent, publish, share or redistribute the folder, its code, its skills or its documentation, in whole or in part, and you may not offer it as a service to third parties. The lists and briefs it produces are yours.</p>' +
       '<h3>5. Updates and support</h3>' +
@@ -74,11 +74,11 @@
       '<h3>What it covers</h3>' +
       '<p>The full price you paid and any tax Stripe charged with it. Everything, no partial refunds and no fees.</p>' +
       '<h3>After a refund</h3>' +
-      '<p>Your licence ends, the update emails stop, and we ask you to delete the folder. If you bought again later, that would be a new purchase with its own 14 days.</p>' +
+      '<p>Your license ends, the update emails stop, and we ask you to delete the folder. If you bought again later, that would be a new purchase with its own 14 days.</p>' +
       '<h3>After 14 days</h3>' +
-      '<p>We do not offer refunds after the 14-day window, except where the law of your country requires it. If something is genuinely broken, write to us anyway; we would rather fix it.</p>' +
+      '<p>We do not offer refunds after the 14-day window, except where the law of your country requires it. If something is genuinely broken, write to us anyway. We would rather fix it.</p>' +
       '<h3>Chargebacks</h3>' +
-      '<p>A chargeback costs more than a refund and takes longer for you. Email us first; a refund request within 14 days is always granted.</p>'
+      '<p>A chargeback costs more than a refund and takes longer for you. Email us first. A refund request within 14 days is always granted.</p>'
     }
   };
 
