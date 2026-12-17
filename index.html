@@ -416,7 +416,8 @@ footer .row{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}footer 
 html.co-open,html.co-open body{overflow:hidden}
 @media(max-width:600px){.co{padding:0;align-items:flex-end}.co .box{max-width:none;max-height:94vh;border-radius:20px 20px 0 0;border-width:2px 0 0;box-shadow:none}}
 
-.setup{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:28px;align-items:stretch}.setup>div{margin-top:0!important;max-width:none!important}
+.setup{display:grid;grid-template-columns:1fr;gap:20px;margin-top:28px}
+@media(min-width:941px){.need ul{grid-template-columns:repeat(3,1fr);gap:24px}}.setup>div{margin-top:0!important;max-width:none!important}
 @media(max-width:940px){.setup{grid-template-columns:1fr}}
 .need{margin-top:26px;background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:22px 26px;box-shadow:5px 5px 0 var(--ink);max-width:860px}
 .need h3{font-size:24px;margin-bottom:10px}.need ul{list-style:none;display:grid;gap:10px}.need li{padding-left:28px;position:relative;line-height:1.5}
@@ -566,13 +567,7 @@ fbq('track','ViewContent',{content_name:'Lead Hunter',content_ids:['leadhunter']
   <li><b>A computer with Python.</b> Mac, Windows or Linux. Python is free, and the guide links it.</li>
   <li><b>No API key, no account with me, no monthly bill.</b> Lead Hunter is $47 once.</li>
  </ul></div>
- <div class="guide"><h3>Setup, step by step</h3><ol>
-  <li><b>Install Python, one time.</b> It's free. The guide links the download.</li>
-  <li><b>Unzip the Lead Hunter folder</b>, for example onto your Desktop.</li>
-  <li><b>Open the folder in Claude Code or Codex.</b> In the Claude desktop app, open the Code tab and choose the folder. In Codex, open the folder as your project.</li>
-  <li><b>Ask: "find barbers in Berlin".</b> The first time, it sets itself up. When it asks to run the search, say yes: the search needs the internet.</li>
-  <li><b>Say yes to the audit</b> when it asks "Want the full audit?".</li>
- </ol><p>The files open on their own when they're done, and stay in a Leads folder on your Desktop.</p></div></div>
+</div>
  <p class="works"><b>Works for any trade.</b> 28 common trades are translated for all 20 country profiles: ask for "hairdresser in Munich" and it searches "Friseur" too. For any other niche, type the local word.</p>
  <div class="runs"><span class="rl">Then keep going:</span><span class="chip">only the ones with no contact form</span><span class="chip">score an old list</span><span class="chip">now do dentists in Leeds</span></div>
 </div></section>
