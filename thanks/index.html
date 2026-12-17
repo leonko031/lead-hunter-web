@@ -126,6 +126,13 @@ h2{font-size:clamp(28px,4vw,40px);margin-top:12px}
  .help{grid-template-columns:1fr}
 }
 @media(prefers-reduced-motion:reduce){.spin{animation:none}.btn{transition:none}}
+.tpls{margin-top:clamp(48px,7vw,72px)}.lead2{color:var(--ink2);max-width:720px;margin:6px 0 18px}.lead2 a{font-weight:600;text-underline-offset:3px;text-decoration-color:var(--hot)}
+.tplg{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.tpl{background:var(--card);border:2px solid var(--ink);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.tpl .th{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;padding:12px 14px;border-bottom:1.5px solid var(--line)}
+.tpl .th b{font-size:15px}.tpl .th span{font-family:"JetBrains Mono",monospace;font-size:11.5px;color:var(--ink3);flex-basis:100%;order:3}
+.tpl .th button{margin-left:auto;font:600 13px Inter,sans-serif;background:var(--ink);color:var(--lime);border:0;border-radius:8px;padding:6px 12px;cursor:pointer}
+.tpl pre{white-space:pre-wrap;font:14px/1.55 Inter,system-ui,sans-serif;color:var(--ink);padding:14px;margin:0}
 </style>
 </head>
 <body>
@@ -164,6 +171,75 @@ h2{font-size:clamp(28px,4vw,40px);margin-top:12px}
     <p>Under the list it asks <b>"Want the full audit?"</b> Say yes. It opens every website, scores each business 0 to 100 and writes the briefs: what's wrong, what to sell them and a price to quote. The files open on their own and stay in a Leads folder on your Desktop.</p></li>
   </ol>
   <div class="guide"><div><b>The full guide is inside the folder.</b>Open START-HERE.html in your browser. It has every step with Mac, Windows and Linux, how to read the spreadsheet, and what to do if something goes wrong.</div></div>
+ </section>
+
+ <section class="tpls">
+  <p class="kick">Included</p>
+  <h2>Your 6 cold email templates.</h2>
+  <p class="lead2">One for each fault Lead Hunter flags. Open a brief, pick the template that matches "What's wrong" and fill the [brackets] only with facts from the brief that have no ⚠. <a href="/thanks/cold-email-templates.txt" download data-rybbit-event="templates_download">Download all 6 (.txt)</a></p>
+  <div class="tplg">
+   <div class="tpl"><div class="th"><b>1. Breaks on a phone</b><span>sell: mobile-first redesign</span><button type="button" data-copy="Subject: your site on a phone&#10;&#10;Hi,&#10;&#10;I opened [business]&#x27;s website on my phone and the layout doesn&#x27;t fit the screen: [what the brief says, e.g. text runs off the side]. Most people who look up a [trade] nearby do it on their phone.&#10;&#10;I build mobile-first sites for local businesses. Want me to send over what it would take for yours?&#10;&#10;[Your name]&#10;[Your phone] · [your site]">Copy</button></div><pre>Subject: your site on a phone
+
+Hi,
+
+I opened [business]&#x27;s website on my phone and the layout doesn&#x27;t fit the screen: [what the brief says, e.g. text runs off the side]. Most people who look up a [trade] nearby do it on their phone.
+
+I build mobile-first sites for local businesses. Want me to send over what it would take for yours?
+
+[Your name]
+[Your phone] · [your site]</pre></div>
+   <div class="tpl"><div class="th"><b>2. No HTTPS</b><span>sell: HTTPS setup</span><button type="button" data-copy="Subject: your site says &quot;Not secure&quot;&#10;&#10;Hi,&#10;&#10;I opened your website and my browser warned me it was &quot;Not secure&quot; before I saw a single photo. Every new customer who looks you up sees that same warning.&#10;&#10;It&#x27;s a quick fix, and you&#x27;d see the difference the same day. Want me to send over what it takes to fix it today?&#10;&#10;[Your name]&#10;[Your phone] · [your site]">Copy</button></div><pre>Subject: your site says &quot;Not secure&quot;
+
+Hi,
+
+I opened your website and my browser warned me it was &quot;Not secure&quot; before I saw a single photo. Every new customer who looks you up sees that same warning.
+
+It&#x27;s a quick fix, and you&#x27;d see the difference the same day. Want me to send over what it takes to fix it today?
+
+[Your name]
+[Your phone] · [your site]</pre></div>
+   <div class="tpl"><div class="th"><b>3. The site doesn&#x27;t load</b><span>sell: a new website</span><button type="button" data-copy="Subject: [domain] isn&#x27;t loading&#10;&#10;Hi,&#10;&#10;I tried to open [domain] today and got an error page instead of your site. Anyone looking you up right now hits the same thing.&#10;&#10;I build websites for local businesses. Want me to tell you what it would take to get you back online?&#10;&#10;[Your name]&#10;[Your phone] · [your site]">Copy</button></div><pre>Subject: [domain] isn&#x27;t loading
+
+Hi,
+
+I tried to open [domain] today and got an error page instead of your site. Anyone looking you up right now hits the same thing.
+
+I build websites for local businesses. Want me to tell you what it would take to get you back online?
+
+[Your name]
+[Your phone] · [your site]</pre></div>
+   <div class="tpl"><div class="th"><b>4. Untouched for years</b><span>sell: a design refresh</span><button type="button" data-copy="Subject: the © [year] on your site&#10;&#10;Hi,&#10;&#10;The footer on your website still says © [year]. To a new customer, an old date like that can read as &quot;maybe closed&quot;, even when you&#x27;re busy.&#10;&#10;A refresh doesn&#x27;t have to mean a new site. Want me to send a few ideas for yours?&#10;&#10;[Your name]&#10;[Your phone] · [your site]">Copy</button></div><pre>Subject: the © [year] on your site
+
+Hi,
+
+The footer on your website still says © [year]. To a new customer, an old date like that can read as &quot;maybe closed&quot;, even when you&#x27;re busy.
+
+A refresh doesn&#x27;t have to mean a new site. Want me to send a few ideas for yours?
+
+[Your name]
+[Your phone] · [your site]</pre></div>
+   <div class="tpl"><div class="th"><b>5. No contact or booking form</b><span>sell: a contact or booking upgrade</span><button type="button" data-copy="Subject: booking on your website&#10;&#10;Hi,&#10;&#10;I looked for a way to book or send a message on your website and couldn&#x27;t find one. Someone ready to book at 9pm has nowhere to leave their name.&#10;&#10;Adding a simple form or booking button is a small job. Want me to show you what it would look like on your site?&#10;&#10;[Your name]&#10;[Your phone] · [your site]">Copy</button></div><pre>Subject: booking on your website
+
+Hi,
+
+I looked for a way to book or send a message on your website and couldn&#x27;t find one. Someone ready to book at 9pm has nowhere to leave their name.
+
+Adding a simple form or booking button is a small job. Want me to show you what it would look like on your site?
+
+[Your name]
+[Your phone] · [your site]</pre></div>
+   <div class="tpl"><div class="th"><b>6. No website found</b><span>sell: a new website</span><button type="button" data-copy="Subject: couldn&#x27;t find your website&#10;&#10;Hi,&#10;&#10;I searched for [business] and couldn&#x27;t find a website of your own, only [what the brief found, e.g. a directory listing].&#10;&#10;I build simple websites for local businesses. Want me to send over what one would cost for you?&#10;&#10;[Your name]&#10;[Your phone] · [your site]">Copy</button></div><pre>Subject: couldn&#x27;t find your website
+
+Hi,
+
+I searched for [business] and couldn&#x27;t find a website of your own, only [what the brief found, e.g. a directory listing].
+
+I build simple websites for local businesses. Want me to send over what one would cost for you?
+
+[Your name]
+[Your phone] · [your site]</pre></div>
+  </div>
+  <p class="tip">Follow the law where you send (CAN-SPAM in the US, GDPR in the EU and UK) and always offer a way to opt out.</p>
  </section>
 
  <div class="help">

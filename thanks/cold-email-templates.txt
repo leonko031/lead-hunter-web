@@ -1,0 +1,89 @@
+LEAD HUNTER · 6 COLD EMAIL TEMPLATES, ONE PER WEBSITE FAULT
+
+Open the brief, pick the template that matches "What's wrong", and fill the [brackets] only with facts from the brief that have no warning sign.
+Keep it short: one reason, one question. Follow the law where you send (CAN-SPAM in the US, GDPR in the EU and UK) and always offer a way to opt out.
+
+============================================================
+1. Breaks on a phone   (sell: mobile-first redesign)
+============================================================
+Subject: your site on a phone
+
+Hi,
+
+I opened [business]'s website on my phone and the layout doesn't fit the screen: [what the brief says, e.g. text runs off the side]. Most people who look up a [trade] nearby do it on their phone.
+
+I build mobile-first sites for local businesses. Want me to send over what it would take for yours?
+
+[Your name]
+[Your phone] · [your site]
+
+============================================================
+2. No HTTPS   (sell: HTTPS setup)
+============================================================
+Subject: your site says "Not secure"
+
+Hi,
+
+I opened your website and my browser warned me it was "Not secure" before I saw a single photo. Every new customer who looks you up sees that same warning.
+
+It's a quick fix, and you'd see the difference the same day. Want me to send over what it takes to fix it today?
+
+[Your name]
+[Your phone] · [your site]
+
+============================================================
+3. The site doesn't load   (sell: a new website)
+============================================================
+Subject: [domain] isn't loading
+
+Hi,
+
+I tried to open [domain] today and got an error page instead of your site. Anyone looking you up right now hits the same thing.
+
+I build websites for local businesses. Want me to tell you what it would take to get you back online?
+
+[Your name]
+[Your phone] · [your site]
+
+============================================================
+4. Untouched for years   (sell: a design refresh)
+============================================================
+Subject: the © [year] on your site
+
+Hi,
+
+The footer on your website still says © [year]. To a new customer, an old date like that can read as "maybe closed", even when you're busy.
+
+A refresh doesn't have to mean a new site. Want me to send a few ideas for yours?
+
+[Your name]
+[Your phone] · [your site]
+
+============================================================
+5. No contact or booking form   (sell: a contact or booking upgrade)
+============================================================
+Subject: booking on your website
+
+Hi,
+
+I looked for a way to book or send a message on your website and couldn't find one. Someone ready to book at 9pm has nowhere to leave their name.
+
+Adding a simple form or booking button is a small job. Want me to show you what it would look like on your site?
+
+[Your name]
+[Your phone] · [your site]
+
+============================================================
+6. No website found   (sell: a new website)
+============================================================
+Subject: couldn't find your website
+
+Hi,
+
+I searched for [business] and couldn't find a website of your own, only [what the brief found, e.g. a directory listing].
+
+I build simple websites for local businesses. Want me to send over what one would cost for you?
+
+[Your name]
+[Your phone] · [your site]
+
